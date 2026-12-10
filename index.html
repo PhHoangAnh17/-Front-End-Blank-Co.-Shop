@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blank & Co | Áo thun và hoodie</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-brand" href="index.html">Blank & Co Shop</a>
+
+    <nav class="site-nav" aria-label="Điều hướng chính">
+      <ul>
+        <li><a href="index.html" aria-current="page">Trang chủ</a></li>
+        <li><a href="catalog.html?category=tee">Áo thun</a></li>
+        <li><a href="catalog.html?category=hoodie">Hoodie</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <details class="account-menu">
+        <summary>Tài khoản</summary>
+        <ul>
+          <li><a href="account.html">Đăng nhập hoặc đăng ký</a></li>
+          <li><a href="orders.html">Lịch sử đơn hàng</a></li>
+        </ul>
+      </details>
+      <a class="cart-link" href="cart.html">Giỏ hàng (<span id="cart-count">0</span>)</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="home-hero" aria-labelledby="hero-title">
+      <div class="home-hero-content">
+        <h1 id="hero-title">Áo thun và hoodie</h1>
+        <p>Trang phục cơ bản cho mỗi ngày</p>
+        <a class="hero-link" href="catalog.html">
+          Xem sản phẩm <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <!-- Thay bằng ảnh giới thiệu khi nhóm bổ sung tài nguyên. -->
+      <div class="image-placeholder home-hero-image" aria-hidden="true">Ảnh giới thiệu</div>
+    </section>
+
+    <nav class="category-links" aria-label="Danh mục sản phẩm">
+      <ul>
+        <li><a href="catalog.html?category=tee">Xem áo thun <span aria-hidden="true">→</span></a></li>
+        <li><a href="catalog.html?category=hoodie">Xem hoodie <span aria-hidden="true">→</span></a></li>
+      </ul>
+    </nav>
+
+    <section class="featured-products" aria-labelledby="featured-title">
+      <h2 id="featured-title">Sản phẩm nổi bật</h2>
+      <!-- Ba thẻ mẫu dùng dữ liệu hiện có trong data/db.json. -->
+      <ul class="product-grid">
+        <li>
+          <a class="product-card" href="product.html?id=tee-01">
+            <div class="image-placeholder product-image" aria-hidden="true">Ảnh sản phẩm</div>
+            <h3>Áo thun Trắng Mây</h3>
+            <p class="product-price">159.000 ₫</p>
+          </a>
+        </li>
+        <li>
+          <a class="product-card" href="product.html?id=hoodie-01">
+            <div class="image-placeholder product-image" aria-hidden="true">Ảnh sản phẩm</div>
+            <h3>Hoodie Xám Mưa</h3>
+            <p class="product-price">349.000 ₫</p>
+          </a>
+        </li>
+        <li>
+          <a class="product-card" href="product.html?id=tee-02">
+            <div class="image-placeholder product-image" aria-hidden="true">Ảnh sản phẩm</div>
+            <h3>Áo thun Phố Đêm</h3>
+            <p class="product-price">219.000 ₫</p>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="site-brand" href="index.html">Blank & Co Shop</a>
+    <!-- Gắn liên kết khi nhóm có thông tin liên hệ và chính sách đổi trả. -->
+    <ul class="footer-links">
+      <li>Liên hệ</li>
+      <li>Chính sách đổi trả</li>
+    </ul>
+  </footer>
+</body>
+</html>
