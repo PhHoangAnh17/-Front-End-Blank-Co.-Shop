@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blank &amp; Co | Thanh toán</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-brand" href="index.html">Blank &amp; Co Shop</a>
+
+    <nav class="site-nav" aria-label="Điều hướng chính">
+      <ul>
+        <li><a href="index.html">Trang chủ</a></li>
+        <li><a href="catalog.html?category=tee">Áo thun</a></li>
+        <li><a href="catalog.html?category=hoodie">Hoodie</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <details class="account-menu">
+        <summary>Tài khoản</summary>
+        <ul>
+          <li><a href="account.html">Đăng nhập hoặc đăng ký</a></li>
+          <li><a href="orders.html">Lịch sử đơn hàng</a></li>
+        </ul>
+      </details>
+      <a class="cart-link" href="cart.html">Giỏ hàng (<span id="cart-count">2</span>)</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="checkout-page" aria-labelledby="checkout-title">
+      <h1 id="checkout-title">Thanh toán</h1>
+
+      <form id="checkout-form">
+        <fieldset>
+          <legend>Thông tin giao hàng</legend>
+          <div class="form-field">
+            <label for="ship-name">Họ tên</label>
+            <input id="ship-name" name="ship-name" type="text" autocomplete="name" placeholder="Nguyễn Minh An">
+          </div>
+          <div class="form-field">
+            <label for="ship-phone">Số điện thoại</label>
+            <input id="ship-phone" name="ship-phone" type="tel" autocomplete="tel" placeholder="0912 345 678">
+          </div>
+          <div class="form-field">
+            <label for="ship-address">Địa chỉ nhận hàng</label>
+            <input id="ship-address" name="ship-address" type="text" autocomplete="street-address" placeholder="12 Đường A, Phường B, TP. HCM">
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Phương thức thanh toán</legend>
+          <div class="form-field">
+            <input id="pay-cod" type="radio" name="payment" value="cod" checked>
+            <label for="pay-cod">Thanh toán khi nhận hàng (COD)</label>
+          </div>
+        </fieldset>
+
+        <section class="order-summary" aria-labelledby="checkout-summary-title">
+          <h2 id="checkout-summary-title">Tóm tắt đơn DH-001</h2>
+          <ul>
+            <li>Áo thun Trắng Mây · Trắng · M × 1 — 159.000 ₫</li>
+            <li>Hoodie Xám Mưa · Xám · L × 1 — 349.000 ₫</li>
+          </ul>
+          <dl>
+            <dt>Tạm tính</dt><dd>508.000 ₫</dd>
+            <dt>Phí giao hàng</dt><dd>0 ₫</dd>
+            <dt>Tổng tiền</dt><dd>508.000 ₫</dd>
+          </dl>
+        </section>
+
+        <p>
+          <a href="cart.html"><span aria-hidden="true">←</span> Quay lại giỏ hàng</a>
+          <a class="button-link" href="confirmation.html?id=DH-001">Đặt hàng <span aria-hidden="true">→</span></a>
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="site-brand" href="index.html">Blank &amp; Co Shop</a>
+    <!-- Gắn liên kết khi nhóm có thông tin liên hệ và chính sách đổi trả. -->
+    <ul class="footer-links">
+      <li>Liên hệ</li>
+      <li>Chính sách đổi trả</li>
+    </ul>
+  </footer>
+</body>
+</html>

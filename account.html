@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blank &amp; Co | Tài khoản</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-brand" href="index.html">Blank &amp; Co Shop</a>
+
+    <nav class="site-nav" aria-label="Điều hướng chính">
+      <ul>
+        <li><a href="index.html">Trang chủ</a></li>
+        <li><a href="catalog.html?category=tee">Áo thun</a></li>
+        <li><a href="catalog.html?category=hoodie">Hoodie</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <details class="account-menu">
+        <summary>Tài khoản</summary>
+        <ul>
+          <li><a href="account.html">Đăng nhập hoặc đăng ký</a></li>
+          <li><a href="orders.html">Lịch sử đơn hàng</a></li>
+        </ul>
+      </details>
+      <a class="cart-link" href="cart.html">Giỏ hàng (<span id="cart-count">0</span>)</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="account-page" aria-labelledby="account-title">
+      <h1 id="account-title">Tài khoản</h1>
+
+      <div class="account-forms">
+        <section aria-labelledby="login-title">
+          <h2 id="login-title">Đăng nhập</h2>
+          <form id="login-form">
+          <div class="form-field">
+            <label for="login-email">Email</label>
+            <input id="login-email" name="login-email" type="email" autocomplete="email" placeholder="khach@example.com">
+          </div>
+          <div class="form-field">
+            <label for="login-password">Mật khẩu</label>
+            <input id="login-password" name="login-password" type="password" autocomplete="current-password">
+          </div>
+            <button type="button">Đăng nhập</button>
+          </form>
+        </section>
+
+        <section aria-labelledby="register-title">
+          <h2 id="register-title">Đăng ký</h2>
+          <form id="register-form">
+          <div class="form-field">
+            <label for="register-name">Họ tên</label>
+            <input id="register-name" name="register-name" type="text" autocomplete="name" placeholder="Nguyễn Minh An">
+          </div>
+          <div class="form-field">
+            <label for="register-email">Email</label>
+            <input id="register-email" name="register-email" type="email" autocomplete="email" placeholder="khach@example.com">
+          </div>
+          <div class="form-field">
+            <label for="register-password">Mật khẩu</label>
+            <input id="register-password" name="register-password" type="password" autocomplete="new-password">
+          </div>
+          <div class="form-field">
+            <label for="register-confirm">Nhập lại mật khẩu</label>
+            <input id="register-confirm" name="register-confirm" type="password" autocomplete="new-password">
+          </div>
+            <button type="button">Tạo tài khoản</button>
+          </form>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="site-brand" href="index.html">Blank &amp; Co Shop</a>
+    <!-- Gắn liên kết khi nhóm có thông tin liên hệ và chính sách đổi trả. -->
+    <ul class="footer-links">
+      <li>Liên hệ</li>
+      <li>Chính sách đổi trả</li>
+    </ul>
+  </footer>
+</body>
+</html>

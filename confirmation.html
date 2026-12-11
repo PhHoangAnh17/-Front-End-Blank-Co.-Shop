@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blank &amp; Co | Xác nhận đơn hàng</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-brand" href="index.html">Blank &amp; Co Shop</a>
+
+    <nav class="site-nav" aria-label="Điều hướng chính">
+      <ul>
+        <li><a href="index.html">Trang chủ</a></li>
+        <li><a href="catalog.html?category=tee">Áo thun</a></li>
+        <li><a href="catalog.html?category=hoodie">Hoodie</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <details class="account-menu">
+        <summary>Tài khoản</summary>
+        <ul>
+          <li><a href="account.html">Đăng nhập hoặc đăng ký</a></li>
+          <li><a href="orders.html">Lịch sử đơn hàng</a></li>
+        </ul>
+      </details>
+      <a class="cart-link" href="cart.html">Giỏ hàng (<span id="cart-count">0</span>)</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="confirmation-page" aria-labelledby="done-title">
+      <h1 id="done-title">Đặt hàng thành công</h1>
+      <p>Mã đơn <strong>DH-001</strong></p>
+
+      <table class="order-table">
+        <caption>Chi tiết đơn hàng DH-001</caption>
+        <thead>
+          <tr>
+            <th scope="col">Sản phẩm</th>
+            <th scope="col">Số lượng</th>
+            <th scope="col">Thành tiền</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Áo thun Trắng Mây · Trắng · M</th><td>1</td><td>159.000 ₫</td></tr>
+          <tr><th scope="row">Hoodie Xám Mưa · Xám · L</th><td>1</td><td>349.000 ₫</td></tr>
+        </tbody>
+      </table>
+
+      <dl>
+        <dt>Phí giao hàng</dt><dd>0 ₫</dd>
+        <dt>Tổng tiền</dt><dd>508.000 ₫</dd>
+        <dt>Thanh toán</dt><dd>Thanh toán khi nhận hàng (COD)</dd>
+      </dl>
+
+      <p>
+        <a class="button-link" href="orders.html">Xem lịch sử đơn hàng <span aria-hidden="true">→</span></a>
+        <a href="index.html">Về trang chủ</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="site-brand" href="index.html">Blank &amp; Co Shop</a>
+    <!-- Gắn liên kết khi nhóm có thông tin liên hệ và chính sách đổi trả. -->
+    <ul class="footer-links">
+      <li>Liên hệ</li>
+      <li>Chính sách đổi trả</li>
+    </ul>
+  </footer>
+</body>
+</html>

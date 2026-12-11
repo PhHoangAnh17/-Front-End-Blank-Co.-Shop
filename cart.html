@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blank &amp; Co | Giỏ hàng</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-brand" href="index.html">Blank &amp; Co Shop</a>
+
+    <nav class="site-nav" aria-label="Điều hướng chính">
+      <ul>
+        <li><a href="index.html">Trang chủ</a></li>
+        <li><a href="catalog.html?category=tee">Áo thun</a></li>
+        <li><a href="catalog.html?category=hoodie">Hoodie</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <details class="account-menu">
+        <summary>Tài khoản</summary>
+        <ul>
+          <li><a href="account.html">Đăng nhập hoặc đăng ký</a></li>
+          <li><a href="orders.html">Lịch sử đơn hàng</a></li>
+        </ul>
+      </details>
+      <a class="cart-link" href="cart.html" aria-current="page">Giỏ hàng (<span id="cart-count">2</span>)</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="cart-page" aria-labelledby="cart-title">
+      <h1 id="cart-title">Giỏ hàng</h1>
+
+      <table class="cart-table">
+        <caption>Đơn mẫu DH-001: 2 sản phẩm</caption>
+        <thead>
+          <tr>
+            <th scope="col">Ảnh</th>
+            <th scope="col">Tên áo</th>
+            <th scope="col">Màu</th>
+            <th scope="col">Size</th>
+            <th scope="col">Đơn giá</th>
+            <th scope="col">Số lượng</th>
+            <th scope="col">Thành tiền</th>
+            <th scope="col"><span class="visually-hidden">Thao tác</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="image-placeholder cart-image" aria-hidden="true">Ảnh</div></td>
+            <th scope="row">Áo thun Trắng Mây</th>
+            <td>Trắng</td>
+            <td>M</td>
+            <td>159.000 ₫</td>
+            <td>
+              <label class="visually-hidden" for="qty-tee-01">Số lượng Áo thun Trắng Mây</label>
+              <input id="qty-tee-01" name="qty-tee-01" type="number" min="1" value="1" inputmode="numeric">
+            </td>
+            <td>159.000 ₫</td>
+            <td><button type="button">Xóa</button></td>
+          </tr>
+          <tr>
+            <td><div class="image-placeholder cart-image" aria-hidden="true">Ảnh</div></td>
+            <th scope="row">Hoodie Xám Mưa</th>
+            <td>Xám</td>
+            <td>L</td>
+            <td>349.000 ₫</td>
+            <td>
+              <label class="visually-hidden" for="qty-hoodie-01">Số lượng Hoodie Xám Mưa</label>
+              <input id="qty-hoodie-01" name="qty-hoodie-01" type="number" min="1" value="1" inputmode="numeric">
+            </td>
+            <td>349.000 ₫</td>
+            <td><button type="button">Xóa</button></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <section class="order-summary" aria-labelledby="cart-summary-title">
+        <h2 id="cart-summary-title">Tóm tắt</h2>
+        <dl>
+          <dt>Tạm tính</dt><dd>508.000 ₫</dd>
+          <dt>Phí giao hàng</dt><dd>0 ₫</dd>
+          <dt>Tổng tiền</dt><dd>508.000 ₫</dd>
+        </dl>
+        <a class="button-link" href="checkout.html">Thanh toán <span aria-hidden="true">→</span></a>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="site-brand" href="index.html">Blank &amp; Co Shop</a>
+    <!-- Gắn liên kết khi nhóm có thông tin liên hệ và chính sách đổi trả. -->
+    <ul class="footer-links">
+      <li>Liên hệ</li>
+      <li>Chính sách đổi trả</li>
+    </ul>
+  </footer>
+</body>
+</html>
