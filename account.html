@@ -26,40 +26,47 @@
           <li><a href="orders.html">Lịch sử đơn hàng</a></li>
         </ul>
       </details>
-      <a class="cart-link" href="cart.html">Giỏ hàng (<span id="cart-count">0</span>)</a>
+      <a class="cart-link" href="cart.html">Giỏ hàng (<span id="cart-count">2</span>)</a>
     </div>
   </header>
 
   <main id="main-content">
     <section class="account-page" aria-labelledby="account-title">
-      <h1 id="account-title">Tài khoản</h1>
+      <h1 class="visually-hidden" id="account-title">Tài khoản</h1>
 
-      <div class="account-forms">
-        <section aria-labelledby="login-title">
-          <h2 id="login-title">Đăng nhập</h2>
+      <div class="account-box">
+        <nav class="account-tabs" aria-label="Chuyển đăng nhập hoặc đăng ký">
+          <a href="#login-panel" aria-current="page">Đăng nhập</a>
+          <a href="#register-panel">Đăng ký</a>
+        </nav>
+
+        <section id="login-panel" aria-labelledby="login-title">
+          <h2 class="visually-hidden" id="login-title">Đăng nhập</h2>
           <form id="login-form">
           <div class="form-field">
             <label for="login-email">Email</label>
-            <input id="login-email" name="login-email" type="email" autocomplete="email" placeholder="khach@example.com">
+            <input id="login-email" name="login-email" type="email" autocomplete="email" value="khach@example.com">
           </div>
           <div class="form-field">
             <label for="login-password">Mật khẩu</label>
-            <input id="login-password" name="login-password" type="password" autocomplete="current-password">
+            <input id="login-password" name="login-password" type="password" autocomplete="current-password" value="12345678" aria-describedby="login-password-error" aria-invalid="true">
+            <p class="field-error" id="login-password-error" role="alert">Mật khẩu chưa đúng.</p>
           </div>
             <button type="button">Đăng nhập</button>
           </form>
+          <p class="form-note">Từ Giỏ hàng → quay lại Thanh toán. Từ menu Tài khoản → Trang chủ.</p>
         </section>
 
-        <section aria-labelledby="register-title">
-          <h2 id="register-title">Đăng ký</h2>
+        <section id="register-panel" aria-labelledby="register-title">
+          <h2 class="visually-hidden" id="register-title">Đăng ký</h2>
           <form id="register-form">
           <div class="form-field">
             <label for="register-name">Họ tên</label>
-            <input id="register-name" name="register-name" type="text" autocomplete="name" placeholder="Nguyễn Minh An">
+            <input id="register-name" name="register-name" type="text" autocomplete="name">
           </div>
           <div class="form-field">
             <label for="register-email">Email</label>
-            <input id="register-email" name="register-email" type="email" autocomplete="email" placeholder="khach@example.com">
+            <input id="register-email" name="register-email" type="email" autocomplete="email">
           </div>
           <div class="form-field">
             <label for="register-password">Mật khẩu</label>
@@ -71,6 +78,7 @@
           </div>
             <button type="button">Tạo tài khoản</button>
           </form>
+          <p class="form-note">Tạo tài khoản xong → Đăng nhập.</p>
         </section>
       </div>
     </section>

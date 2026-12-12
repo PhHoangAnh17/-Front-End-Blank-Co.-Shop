@@ -32,50 +32,53 @@
 
   <main id="main-content">
     <section class="checkout-page" aria-labelledby="checkout-title">
-      <h1 id="checkout-title">Thanh toán</h1>
+      <h1 class="visually-hidden" id="checkout-title">Thanh toán</h1>
 
       <form id="checkout-form">
-        <fieldset>
-          <legend>Thông tin giao hàng</legend>
+        <div class="checkout-layout">
+          <div class="checkout-fields">
+            <h2>Thông tin giao hàng</h2>
           <div class="form-field">
             <label for="ship-name">Họ tên</label>
-            <input id="ship-name" name="ship-name" type="text" autocomplete="name" placeholder="Nguyễn Minh An">
+            <input id="ship-name" name="ship-name" type="text" autocomplete="name" value="Nguyễn Minh An">
           </div>
           <div class="form-field">
             <label for="ship-phone">Số điện thoại</label>
-            <input id="ship-phone" name="ship-phone" type="tel" autocomplete="tel" placeholder="0912 345 678">
+            <input id="ship-phone" name="ship-phone" type="tel" autocomplete="tel" value="0912" aria-describedby="ship-phone-error" aria-invalid="true">
+            <p class="field-error" id="ship-phone-error" role="alert">Nhập số điện thoại hợp lệ.</p>
           </div>
           <div class="form-field">
-            <label for="ship-address">Địa chỉ nhận hàng</label>
-            <input id="ship-address" name="ship-address" type="text" autocomplete="street-address" placeholder="12 Đường A, Phường B, TP. HCM">
+            <label for="ship-address">Địa chỉ</label>
+            <input id="ship-address" name="ship-address" type="text" autocomplete="street-address" value="12 Đường A, Phường B, TP. HCM">
           </div>
-        </fieldset>
 
-        <fieldset>
-          <legend>Phương thức thanh toán</legend>
-          <div class="form-field">
-            <input id="pay-cod" type="radio" name="payment" value="cod" checked>
-            <label for="pay-cod">Thanh toán khi nhận hàng (COD)</label>
+            <fieldset>
+              <legend>Phương thức thanh toán mô phỏng</legend>
+              <div class="form-field">
+                <input id="pay-cod" type="radio" name="payment" value="cod" checked>
+                <label for="pay-cod">Thanh toán khi nhận hàng</label>
+              </div>
+              <div class="form-field">
+                <input id="pay-transfer" type="radio" name="payment" value="transfer">
+                <label for="pay-transfer">Chuyển khoản mô phỏng</label>
+              </div>
+            </fieldset>
           </div>
-        </fieldset>
 
-        <section class="order-summary" aria-labelledby="checkout-summary-title">
-          <h2 id="checkout-summary-title">Tóm tắt đơn DH-001</h2>
-          <ul>
-            <li>Áo thun Trắng Mây · Trắng · M × 1 — 159.000 ₫</li>
-            <li>Hoodie Xám Mưa · Xám · L × 1 — 349.000 ₫</li>
-          </ul>
-          <dl>
-            <dt>Tạm tính</dt><dd>508.000 ₫</dd>
-            <dt>Phí giao hàng</dt><dd>0 ₫</dd>
-            <dt>Tổng tiền</dt><dd>508.000 ₫</dd>
-          </dl>
-        </section>
-
-        <p>
-          <a href="cart.html"><span aria-hidden="true">←</span> Quay lại giỏ hàng</a>
-          <a class="button-link" href="confirmation.html?id=DH-001">Đặt hàng <span aria-hidden="true">→</span></a>
-        </p>
+          <aside class="order-summary" aria-labelledby="checkout-summary-title">
+            <h2 id="checkout-summary-title">Tóm tắt đơn</h2>
+            <ul>
+              <li>Áo thun Cơ Bản · Đen · M × 1 <span>199.000 ₫</span></li>
+              <li>Áo thun Cơ Bản · Đen · L × 1 <span>199.000 ₫</span></li>
+            </ul>
+            <dl>
+              <dt>Tạm tính</dt><dd>398.000 ₫</dd>
+              <dt>Phí giao hàng</dt><dd>0 ₫</dd>
+              <dt>Tổng tiền</dt><dd><strong>398.000 ₫</strong></dd>
+            </dl>
+            <a class="button-link" href="confirmation.html?id=DH-001">Đặt hàng <span aria-hidden="true">→</span></a>
+          </aside>
+        </div>
       </form>
     </section>
   </main>

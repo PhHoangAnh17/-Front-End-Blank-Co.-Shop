@@ -35,7 +35,7 @@
       <h1 id="cart-title">Giỏ hàng</h1>
 
       <table class="cart-table">
-        <caption>Đơn mẫu DH-001: 2 sản phẩm</caption>
+        <caption class="visually-hidden">Các sản phẩm trong giỏ hàng</caption>
         <thead>
           <tr>
             <th scope="col">Ảnh</th>
@@ -45,48 +45,69 @@
             <th scope="col">Đơn giá</th>
             <th scope="col">Số lượng</th>
             <th scope="col">Thành tiền</th>
-            <th scope="col"><span class="visually-hidden">Thao tác</span></th>
+            <th scope="col">Xóa</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><div class="image-placeholder cart-image" aria-hidden="true">Ảnh</div></td>
-            <th scope="row">Áo thun Trắng Mây</th>
-            <td>Trắng</td>
+            <th scope="row">Áo thun Cơ Bản</th>
+            <td>Đen</td>
             <td>M</td>
-            <td>159.000 ₫</td>
+            <td>199.000 ₫</td>
             <td>
-              <label class="visually-hidden" for="qty-tee-01">Số lượng Áo thun Trắng Mây</label>
-              <input id="qty-tee-01" name="qty-tee-01" type="number" min="1" value="1" inputmode="numeric">
+              <button type="button" aria-label="Giảm số lượng Áo thun Cơ Bản size M">−</button>
+              <label class="visually-hidden" for="qty-1">Số lượng Áo thun Cơ Bản size M</label>
+              <input id="qty-1" name="qty-1" type="number" min="1" value="1" inputmode="numeric">
+              <button type="button" aria-label="Tăng số lượng Áo thun Cơ Bản size M">+</button>
             </td>
-            <td>159.000 ₫</td>
+            <td>199.000 ₫</td>
             <td><button type="button">Xóa</button></td>
           </tr>
           <tr>
             <td><div class="image-placeholder cart-image" aria-hidden="true">Ảnh</div></td>
-            <th scope="row">Hoodie Xám Mưa</th>
-            <td>Xám</td>
+            <th scope="row">Áo thun Cơ Bản</th>
+            <td>Đen</td>
             <td>L</td>
-            <td>349.000 ₫</td>
+            <td>199.000 ₫</td>
             <td>
-              <label class="visually-hidden" for="qty-hoodie-01">Số lượng Hoodie Xám Mưa</label>
-              <input id="qty-hoodie-01" name="qty-hoodie-01" type="number" min="1" value="1" inputmode="numeric">
+              <button type="button" aria-label="Giảm số lượng Áo thun Cơ Bản size L">−</button>
+              <label class="visually-hidden" for="qty-2">Số lượng Áo thun Cơ Bản size L</label>
+              <input id="qty-2" name="qty-2" type="number" min="1" value="1" inputmode="numeric">
+              <button type="button" aria-label="Tăng số lượng Áo thun Cơ Bản size L">+</button>
             </td>
-            <td>349.000 ₫</td>
+            <td>199.000 ₫</td>
             <td><button type="button">Xóa</button></td>
           </tr>
         </tbody>
       </table>
 
-      <section class="order-summary" aria-labelledby="cart-summary-title">
-        <h2 id="cart-summary-title">Tóm tắt</h2>
-        <dl>
-          <dt>Tạm tính</dt><dd>508.000 ₫</dd>
-          <dt>Phí giao hàng</dt><dd>0 ₫</dd>
-          <dt>Tổng tiền</dt><dd>508.000 ₫</dd>
-        </dl>
-        <a class="button-link" href="checkout.html">Thanh toán <span aria-hidden="true">→</span></a>
-      </section>
+      <div class="cart-bottom">
+        <section class="coupon" aria-labelledby="coupon-title">
+          <h2 id="coupon-title">Mã giảm giá</h2>
+          <div class="coupon-form">
+            <label class="visually-hidden" for="coupon-code">Mã giảm giá</label>
+            <input id="coupon-code" name="coupon-code" type="text" placeholder="Nhập mã giảm giá" autocomplete="off">
+            <button type="button">Áp dụng</button>
+          </div>
+          <p class="coupon-note">Ví dụ SHOP10: giảm 10% cho đơn từ 300.000 ₫.</p>
+          <p class="coupon-note">Hợp lệ: giảm 39.800 ₫, tổng còn 358.200 ₫.</p>
+          <p class="coupon-note">Báo lỗi khi mã sai, hết hạn hoặc đơn chưa đủ giá trị.</p>
+        </section>
+
+        <section class="order-summary" aria-labelledby="cart-summary-title">
+          <h2 class="visually-hidden" id="cart-summary-title">Tóm tắt giỏ hàng</h2>
+          <dl>
+            <dt>Tạm tính</dt><dd>398.000 ₫</dd>
+            <dt>Phí giao hàng</dt><dd>0 ₫</dd>
+            <dt>Giảm giá</dt><dd>0 ₫</dd>
+            <dt>Tổng tiền</dt><dd><strong>398.000 ₫</strong></dd>
+          </dl>
+          <a class="button-link" href="checkout.html">Thanh toán <span aria-hidden="true">→</span></a>
+        </section>
+      </div>
+
+      <!-- Giỏ trống: hiện nút "Tiếp tục mua sắm" → catalog.html (JS sẽ bật sau). -->
     </section>
   </main>
 
