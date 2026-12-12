@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Danh mục sản phẩm | Blank &amp; Co.</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/catalog.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <details class="mobile-menu">
+        <summary aria-label="Menu danh mục"><span class="menu-icon" aria-hidden="true"></span></summary>
+        <nav aria-label="Danh mục trên điện thoại">
+          <a href="catalog.html?category=tee">Áo thun</a>
+          <a href="catalog.html?category=hoodie">Hoodie</a>
+        </nav>
+      </details>
+
+      <a class="site-brand" href="index.html">Blank &amp; Co.</a>
+
+      <nav class="site-nav" aria-label="Điều hướng chính">
+        <ul>
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="catalog.html?category=tee">Áo thun</a></li>
+          <li><a href="catalog.html?category=hoodie">Hoodie</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <details class="account-menu">
+          <summary>Tài khoản</summary>
+          <ul>
+            <li><a href="account.html">Đăng nhập hoặc đăng ký</a></li>
+            <li><a href="orders.html">Lịch sử đơn hàng</a></li>
+          </ul>
+        </details>
+        <a class="cart-link" href="cart.html" aria-labelledby="cart-label cart-count">
+          <span class="cart-icon" aria-hidden="true"></span>
+          <span class="cart-label" id="cart-label">Giỏ hàng</span>
+          <span class="cart-count" id="cart-count">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="catalog-main" id="main-content">
+    <h1 class="catalog-title">Danh mục sản phẩm</h1>
+    <form id="catalog-form">
+      <div class="catalog-toolbar">
+        <div class="catalog-search">
+          <label for="catalog-query">Tìm theo tên</label>
+          <div>
+            <input id="catalog-query" name="query" type="search" placeholder="Nhập tên áo">
+            <button class="catalog-primary" type="submit" disabled>Tìm</button>
+          </div>
+        </div>
+        <div>
+          <label for="catalog-sort">Sắp xếp</label>
+          <select id="catalog-sort" name="sort">
+            <option value="">Mặc định</option>
+            <option value="price-asc">Giá thấp đến cao</option>
+            <option value="price-desc">Giá cao đến thấp</option>
+            <option value="popular">Phổ biến nhất</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="catalog-layout">
+        <details class="catalog-filters" id="catalog-filters" open>
+          <summary>Bộ lọc</summary>
+          <div class="catalog-filter-fields">
+            <div>
+              <label for="catalog-category">Danh mục</label>
+              <select id="catalog-category" name="category">
+                <option value="">Tất cả</option>
+                <option value="tee">Áo thun</option>
+                <option value="hoodie">Hoodie</option>
+              </select>
+            </div>
+            <fieldset class="catalog-price-range">
+              <legend>Khoảng giá (₫)</legend>
+              <div class="catalog-price-fields">
+                <div>
+                  <label for="catalog-min">Từ</label>
+                  <input id="catalog-min" name="min" type="number" min="0">
+                </div>
+                <div>
+                  <label for="catalog-max">Đến</label>
+                  <input id="catalog-max" name="max" type="number" min="0">
+                </div>
+              </div>
+            </fieldset>
+            <button class="catalog-primary" type="submit" disabled>Áp dụng</button>
+            <button type="reset">Xóa bộ lọc</button>
+          </div>
+        </details>
+
+        <section class="catalog-results" aria-label="Kết quả sản phẩm">
+          <div class="catalog-notice" hidden>
+            <p id="catalog-status" role="status"></p>
+            <button id="catalog-retry" type="button" hidden>Thử lại</button>
+          </div>
+
+          <p id="catalog-result-count">3 sản phẩm mẫu</p>
+          <!-- Thay các thẻ mẫu bằng dữ liệu JSON khi nối JavaScript. -->
+          <ul class="product-grid" id="catalog-products">
+            <li>
+              <a class="product-card" href="product.html?id=tee-01">
+                <img class="product-image" src="assets/images/home/tee-front.svg" alt="" width="624" height="320">
+                <h2>Áo thun Trắng Mây</h2>
+                <p class="product-price">159.000 ₫</p>
+                <p class="catalog-stock">Còn 38 áo</p>
+              </a>
+            </li>
+            <li>
+              <a class="product-card" href="product.html?id=tee-02">
+                <img class="product-image" src="assets/images/home/striped-front.svg" alt="" width="624" height="320">
+                <h2>Áo thun Phố Đêm</h2>
+                <p class="product-price">219.000 ₫</p>
+                <p class="catalog-stock">Còn 29 áo</p>
+              </a>
+            </li>
+            <li>
+              <a class="product-card" href="product.html?id=hoodie-01">
+                <img class="product-image" src="assets/images/home/hoodie-front.svg" alt="" width="624" height="320">
+                <h2>Hoodie Xám Mưa</h2>
+                <p class="product-price">349.000 ₫</p>
+                <p class="catalog-stock">Còn 36 áo</p>
+              </a>
+            </li>
+          </ul>
+
+          <nav class="catalog-pagination" id="catalog-pagination" aria-label="Phân trang">
+            <button type="button" disabled>‹ Trước</button>
+            <span aria-current="page" aria-label="Trang 1">1</span>
+            <button type="button" disabled>Sau ›</button>
+          </nav>
+        </section>
+      </div>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="site-brand" href="index.html">Blank &amp; Co.</a>
+      <!-- Gắn liên kết khi nhóm có thông tin liên hệ và chính sách đổi trả. -->
+      <ul class="footer-links">
+        <li>Liên hệ</li>
+        <li>Chính sách đổi trả</li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
