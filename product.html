@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blank &amp; Co. | Chi tiết sản phẩm</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/product.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <a class="site-brand" href="index.html">Blank &amp; Co.</a>
+
+        <nav class="site-nav" aria-label="Điều hướng chính">
+            <ul>
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="catalog.html?category=tee">Áo thun</a></li>
+                <li><a href="catalog.html?category=hoodie">Hoodie</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-actions">
+            <details class="account-menu">
+                <summary>Tài khoản</summary>
+
+                <ul>
+                    <li><a href="account.html">Đăng nhập hoặc đăng ký</a></li>
+                    <li><a href="orders.html">Lịch sử đơn hàng</a></li>
+                </ul>
+            </details>
+
+            <a class="cart-link" href="cart.html">
+                Giỏ hàng (<span id="cart-count">0</span>)
+            </a>
+        </div>
+    </header>
+
+    <!-- MAIN -->
+    <main id="main-content">
+
+        <!-- Đường dẫn điều hướng -->
+        <nav class="breadcrumb" aria-label="Đường dẫn trang">
+            <a href="index.html">Trang chủ</a>
+            <span aria-hidden="true">›</span>
+            <a href="catalog.html">Danh mục</a>
+            <span aria-hidden="true">›</span>
+            <span aria-current="page">Chi tiết</span>
+        </nav>
+
+        <!-- Thông báo trạng thái -->
+        <p id="product-message" role="status"></p>
+
+        <!-- CHI TIẾT SẢN PHẨM -->
+        <section class="product-page" aria-labelledby="product-name">
+
+            <div class="product-layout">
+
+                <!-- Bộ sưu tập hình ảnh -->
+                <section class="product-gallery" aria-label="Hình ảnh sản phẩm">
+
+                    <div class="main-image" id="main-image">
+                        <!-- JavaScript hiển thị ảnh chính -->
+                    </div>
+
+                    <div class="product-thumbnails" id="product-thumbnails">
+                        <!-- JavaScript hiển thị ảnh mặt trước, mặt sau và chi tiết vải -->
+                    </div>
+
+                </section>
+
+                <!-- Thông tin sản phẩm -->
+                <section class="product-info">
+
+                    <h1 id="product-name">Áo thun Cơ Bản</h1>
+
+                    <p class="product-price" id="product-price">
+                        199.000 đ
+                    </p>
+
+                    <!-- Biểu mẫu lựa chọn sản phẩm -->
+                    <form id="product-form">
+
+                        <!-- Chọn màu sắc -->
+                        <fieldset class="product-options">
+                            <legend>Màu</legend>
+
+                            <div class="color-options" id="color-options">
+
+                                <input type="radio" id="color-white"
+                                       name="color" value="Trắng" required>
+                                <label for="color-white">Trắng</label>
+
+                                <input type="radio" id="color-black"
+                                       name="color" value="Đen">
+                                <label for="color-black">Đen</label>
+
+                            </div>
+                        </fieldset>
+
+                        <!-- Chọn kích thước -->
+                        <fieldset class="product-options">
+                            <legend>Size</legend>
+
+                            <div class="size-options" id="size-options">
+
+                                <input type="radio" id="size-s"
+                                       name="size" value="S" required>
+                                <label for="size-s">S</label>
+
+                                <input type="radio" id="size-m"
+                                       name="size" value="M">
+                                <label for="size-m">M</label>
+
+                                <input type="radio" id="size-l"
+                                       name="size" value="L">
+                                <label for="size-l">L</label>
+
+                                <input type="radio" id="size-xl"
+                                       name="size" value="XL">
+                                <label for="size-xl">XL</label>
+
+                            </div>
+                        </fieldset>
+
+                        <!-- Chọn số lượng -->
+                        <div class="form-field">
+                            <label for="quantity">Số lượng</label>
+
+                            <div class="quantity-control">
+                                <button type="button" id="decrease-btn"
+                                        aria-label="Giảm số lượng">
+                                    −
+                                </button>
+
+                                <input type="number" id="quantity"
+                                       name="quantity" min="1"
+                                       value="1" required>
+
+                                <button type="button" id="increase-btn"
+                                        aria-label="Tăng số lượng">
+                                    +
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Thông tin tồn kho -->
+                        <p class="product-stock" id="product-stock"
+                           aria-live="polite">
+                            Vui lòng chọn màu và size.
+                        </p>
+
+                        <!-- Thông báo lỗi -->
+                        <p class="error-message" id="product-error"
+                           role="alert"></p>
+
+                        <!-- Thêm sản phẩm vào giỏ hàng -->
+                        <button type="submit" id="add-to-cart"
+                                class="add-to-cart-btn">
+                            Thêm vào giỏ
+                        </button>
+
+                    </form>
+
+                </section>
+
+                <!-- Mô tả sản phẩm -->
+                <section class="product-description">
+
+                    <h2>Mô tả</h2>
+
+                    <p id="product-description">
+                        Cotton mềm, dáng suông và cổ tròn cho trang phục hằng ngày.
+                    </p>
+
+                    <!-- Đánh giá sản phẩm -->
+                    <details class="product-reviews">
+                        <summary>Đánh giá · Chỉ xem trước</summary>
+
+                        <div id="review-list">
+                            <!-- JavaScript hiển thị đánh giá sản phẩm -->
+                        </div>
+                    </details>
+
+                </section>
+
+                <!-- Danh mục sản phẩm -->
+                <aside class="product-categories">
+
+                    <h2>Danh mục</h2>
+
+                    <ul>
+                        <li>
+                            <a href="catalog.html?category=tee">
+                                Áo thun <span aria-hidden="true">→</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="catalog.html?category=hoodie">
+                                Hoodie <span aria-hidden="true">→</span>
+                            </a>
+                        </li>
+                    </ul>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+        <!-- GIỎ HÀNG THU NHỎ -->
+        <aside class="mini-cart" id="mini-cart" hidden>
+
+            <div class="mini-cart-header">
+                <h2>Giỏ hàng</h2>
+
+                <button type="button" id="close-cart-btn"
+                        aria-label="Đóng giỏ hàng">
+                    ×
+                </button>
+            </div>
+
+            <ul id="mini-cart-items">
+                <!-- JavaScript hiển thị sản phẩm trong giỏ -->
+            </ul>
+
+            <div class="mini-cart-summary">
+                <p>Tạm tính</p>
+                <strong id="mini-cart-total">0 đ</strong>
+            </div>
+
+            <a href="cart.html" class="button-link">
+                Xem giỏ hàng
+            </a>
+
+            <button type="button" id="continue-shopping">
+                Tiếp tục mua sắm
+            </button>
+
+        </aside>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <a class="site-brand" href="index.html">Blank &amp; Co.</a>
+
+        <ul class="footer-links">
+            <li>Liên hệ</li>
+            <li>Chính sách đổi trả</li>
+        </ul>
+
+    </footer>
+
+</body>
+
+</html>
