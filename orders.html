@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blank &amp; Co. | Lịch sử đơn hàng</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/orders.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <a class="site-brand" href="index.html">Blank &amp; Co.</a>
+
+        <nav class="site-nav" aria-label="Điều hướng chính">
+            <ul>
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="catalog.html?category=tee">Áo thun</a></li>
+                <li><a href="catalog.html?category=hoodie">Hoodie</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-actions">
+            <details class="account-menu">
+                <summary>Tài khoản</summary>
+
+                <ul>
+                    <li><a href="account.html">Tài khoản</a></li>
+
+                    <li>
+                        <a href="orders.html" aria-current="page">
+                            Lịch sử đơn hàng
+                        </a>
+                    </li>
+
+                    <li>
+                        <button type="button" id="logout-btn">
+                            Đăng xuất
+                        </button>
+                    </li>
+                </ul>
+            </details>
+
+            <a class="cart-link" href="cart.html">
+                Giỏ hàng (<span id="cart-count">0</span>)
+            </a>
+        </div>
+    </header>
+
+    <!-- MAIN -->
+    <main id="main-content">
+
+        <section class="orders-page" aria-labelledby="orders-title">
+
+            <p class="page-label">Tài khoản</p>
+
+            <h1 id="orders-title">Lịch sử đơn hàng</h1>
+
+            <!-- Danh sách đơn hàng -->
+            <section class="orders-container">
+
+                <h2 id="order-list-title">Đơn hàng của tôi</h2>
+
+                <div class="table-container">
+
+                    <table class="order-table" aria-labelledby="order-list-title">
+
+                        <thead>
+                            <tr>
+                                <th scope="col">Mã đơn</th>
+                                <th scope="col">Ngày đặt</th>
+                                <th scope="col">Tổng tiền</th>
+                                <th scope="col">Thao tác</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="order-list-body">
+                            <!-- JavaScript hiển thị đơn hàng của tài khoản -->
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- Trường hợp chưa có đơn hàng -->
+                <div class="empty-orders" id="empty-orders" hidden>
+                    <p>Chưa có đơn hàng.</p>
+
+                    <a href="catalog.html" class="button-link">
+                        Tiếp tục mua sắm
+                    </a>
+                </div>
+
+                <!-- Chi tiết đơn hàng -->
+                <section class="order-detail" id="order-detail" hidden>
+
+                    <div class="order-detail-header">
+                        <h3>
+                            Chi tiết đơn hàng
+                            <span id="order-id"></span>
+                        </h3>
+
+                        <button type="button" id="close-detail-btn">
+                            Thu gọn ↑
+                        </button>
+                    </div>
+
+                    <!-- Phương thức thanh toán -->
+                    <p id="payment-method"></p>
+
+                    <!-- Danh sách sản phẩm trong đơn hàng -->
+                    <ul class="order-items" id="order-items">
+                        <!-- JavaScript hiển thị tên, màu, size, số lượng và giá -->
+                    </ul>
+
+                    <!-- Tổng kết đơn hàng -->
+                    <dl class="order-summary">
+
+                        <dt>Tạm tính</dt>
+                        <dd id="order-subtotal"></dd>
+
+                        <dt>Giảm giá</dt>
+                        <dd id="order-discount"></dd>
+
+                        <dt>Phí giao hàng</dt>
+                        <dd id="shipping-fee"></dd>
+
+                        <dt>Tổng tiền</dt>
+                        <dd id="order-total"></dd>
+
+                    </dl>
+
+                </section>
+
+                <!-- Thông báo trạng thái -->
+                <p id="order-message" role="status"></p>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <a class="site-brand" href="index.html">Blank &amp; Co.</a>
+
+        <ul class="footer-links">
+            <li>Liên hệ</li>
+            <li>Chính sách đổi trả</li>
+        </ul>
+
+    </footer>
+
+</body>
+
+</html>
