@@ -12,43 +12,27 @@
   "products": [
     {
       "id": "tee-01",
-      "name": "Áo thun Trắng Mây",
+      "name": "Áo Thun Blank & Co. Signature",
       "category": "tee",
       "price": 159000,
       "popularity": 78,
       "rating": 4.6,
-      "description": "Cotton mềm, dáng suông và cổ tròn cho trang phục hằng ngày.",
+      "description": "Áo cổ tròn, tay ngắn với dòng chữ Blank & Co. viết nghiêng và nét gạch chân. Logo màu kem trên áo đen và màu đen trên áo trắng.",
       "featured": true,
       "status": "active",
       "images": [
         {
-          "src": "assets/images/products/tee-01-front.webp",
-          "alt": "Áo thun Trắng Mây nhìn từ trước"
+          "color": "Đen",
+          "src": "assets/images/products/tee-01-black-front.webp",
+          "alt": "Áo Thun Blank & Co. Signature màu đen – logo chữ viết nghiêng màu kem"
         },
         {
-          "src": "assets/images/products/tee-01-detail.webp",
-          "alt": "Chi tiết vải và đường may của Áo thun Trắng Mây"
+          "color": "Trắng",
+          "src": "assets/images/products/tee-01-white-front.webp",
+          "alt": "Áo Thun Blank & Co. Signature màu trắng – logo chữ viết nghiêng màu đen"
         }
       ],
       "variants": [
-        {
-          "id": "tee-01-white-s",
-          "color": "Trắng",
-          "size": "S",
-          "stock": 8
-        },
-        {
-          "id": "tee-01-white-m",
-          "color": "Trắng",
-          "size": "M",
-          "stock": 10
-        },
-        {
-          "id": "tee-01-white-l",
-          "color": "Trắng",
-          "size": "L",
-          "stock": 6
-        },
         {
           "id": "tee-01-black-s",
           "color": "Đen",
@@ -66,27 +50,48 @@
           "color": "Đen",
           "size": "L",
           "stock": 3
+        },
+        {
+          "id": "tee-01-white-s",
+          "color": "Trắng",
+          "size": "S",
+          "stock": 8
+        },
+        {
+          "id": "tee-01-white-m",
+          "color": "Trắng",
+          "size": "M",
+          "stock": 10
+        },
+        {
+          "id": "tee-01-white-l",
+          "color": "Trắng",
+          "size": "L",
+          "stock": 6
         }
-      ]
+      ],
+      "featuredOrder": 1
     },
     {
       "id": "tee-02",
-      "name": "Áo thun Phố Đêm",
+      "name": "Áo Thun Ấm No Hạnh Phúc",
       "category": "tee",
       "price": 219000,
       "popularity": 158,
       "rating": 4.8,
-      "description": "Dáng rộng vừa phải với cổ bo gọn và đường vai hạ nhẹ.",
-      "featured": true,
+      "description": "Dòng chữ “Ấm no hạnh phúc” nằm gọn bên ngực trái. Tay áo có hình cờ đỏ sao vàng, nổi bật trên cả hai màu đen và kem.",
+      "featured": false,
       "status": "active",
       "images": [
         {
-          "src": "assets/images/products/tee-02-front.webp",
-          "alt": "Áo thun Phố Đêm nhìn từ trước"
+          "color": "Đen",
+          "src": "assets/images/products/tee-02-black-front.webp",
+          "alt": "Áo Thun Ấm No Hạnh Phúc màu đen – chữ nhỏ trước ngực và cờ Việt Nam trên tay áo"
         },
         {
-          "src": "assets/images/products/tee-02-detail.webp",
-          "alt": "Chi tiết vải và đường may của Áo thun Phố Đêm"
+          "color": "Kem",
+          "src": "assets/images/products/tee-02-cream-front.webp",
+          "alt": "Áo Thun Ấm No Hạnh Phúc màu kem – chữ nhỏ trước ngực và cờ Việt Nam trên tay áo"
         }
       ],
       "variants": [
@@ -109,20 +114,20 @@
           "stock": 5
         },
         {
-          "id": "tee-02-gray-s",
-          "color": "Xám",
+          "id": "tee-02-cream-s",
+          "color": "Kem",
           "size": "S",
           "stock": 2
         },
         {
-          "id": "tee-02-gray-m",
-          "color": "Xám",
+          "id": "tee-02-cream-m",
+          "color": "Kem",
           "size": "M",
           "stock": 4
         },
         {
-          "id": "tee-02-gray-l",
-          "color": "Xám",
+          "id": "tee-02-cream-l",
+          "color": "Kem",
           "size": "L",
           "stock": 0
         }
@@ -130,81 +135,85 @@
     },
     {
       "id": "tee-03",
-      "name": "Áo thun Vệt Nắng",
+      "name": "Áo Thun Black Cat",
       "category": "tee",
       "price": 189000,
       "popularity": 64,
       "rating": 4.4,
-      "description": "Áo cổ tròn tay ngắn, bề mặt vải mịn và thoáng.",
+      "description": "Hình mèo đen mắt vàng in lệch về một bên gần gấu áo. Hai dòng chữ xanh nhỏ ở ngực tạo điểm nhấn cho dáng áo rộng, tay ngắn.",
       "featured": false,
       "status": "active",
       "images": [
         {
-          "src": "assets/images/products/tee-03-front.webp",
-          "alt": "Áo thun Vệt Nắng nhìn từ trước"
+          "color": "Xám",
+          "src": "assets/images/products/tee-03-gray-front.webp",
+          "alt": "Áo Thun Black Cat màu xám – hình mèo đen mắt vàng gần gấu áo"
         },
         {
-          "src": "assets/images/products/tee-03-detail.webp",
-          "alt": "Chi tiết vải và đường may của Áo thun Vệt Nắng"
+          "color": "Vàng",
+          "src": "assets/images/products/tee-03-yellow-front.webp",
+          "alt": "Áo Thun Black Cat màu vàng – hình mèo đen mắt vàng gần gấu áo"
         }
       ],
       "variants": [
         {
-          "id": "tee-03-cream-s",
-          "color": "Kem",
-          "size": "S",
-          "stock": 5
-        },
-        {
-          "id": "tee-03-cream-m",
-          "color": "Kem",
-          "size": "M",
-          "stock": 8
-        },
-        {
-          "id": "tee-03-cream-l",
-          "color": "Kem",
-          "size": "L",
-          "stock": 4
-        },
-        {
-          "id": "tee-03-olive-s",
-          "color": "Xanh ô liu",
+          "id": "tee-03-gray-s",
+          "color": "Xám",
           "size": "S",
           "stock": 3
         },
         {
-          "id": "tee-03-olive-m",
-          "color": "Xanh ô liu",
+          "id": "tee-03-gray-m",
+          "color": "Xám",
           "size": "M",
           "stock": 6
         },
         {
-          "id": "tee-03-olive-l",
-          "color": "Xanh ô liu",
+          "id": "tee-03-gray-l",
+          "color": "Xám",
           "size": "L",
           "stock": 2
+        },
+        {
+          "id": "tee-03-yellow-s",
+          "color": "Vàng",
+          "size": "S",
+          "stock": 5
+        },
+        {
+          "id": "tee-03-yellow-m",
+          "color": "Vàng",
+          "size": "M",
+          "stock": 8
+        },
+        {
+          "id": "tee-03-yellow-l",
+          "color": "Vàng",
+          "size": "L",
+          "stock": 4
         }
       ]
     },
     {
       "id": "tee-04",
-      "name": "Áo thun Biển Sớm",
+      "name": "Áo Thun Puppy Bestie",
       "category": "tee",
       "price": 249000,
       "popularity": 112,
       "rating": 4.7,
-      "description": "Dáng thẳng, tay lửng và tông xanh dễ phối với quần sáng màu.",
+      "description": "Hình cún con đang vươn mình được vẽ bằng những nét xoắn ngẫu hứng. Bên dưới là dòng chữ “Simply the bestie” và sợi dây uốn thành hình trái tim.",
       "featured": false,
       "status": "active",
       "images": [
         {
-          "src": "assets/images/products/tee-04-front.webp",
-          "alt": "Áo thun Biển Sớm nhìn từ trước"
+          "color": "Xanh navy",
+          "src": "assets/images/products/tee-04-navy-front.webp",
+          "alt": "Áo Thun Puppy Bestie màu xanh navy – hình cún con và dòng chữ Simply the bestie"
         },
         {
-          "src": "assets/images/products/tee-04-detail.webp",
-          "alt": "Chi tiết vải và đường may của Áo thun Biển Sớm"
+          "color": "Vàng",
+          "src": "assets/images/products/tee-04-yellow-front.webp",
+          "alt": "Áo Thun Puppy Bestie màu vàng – hình cún con và dòng chữ Simply the bestie"
         }
       ],
       "variants": [
@@ -227,20 +236,20 @@
           "stock": 7
         },
         {
-          "id": "tee-04-white-s",
-          "color": "Trắng",
+          "id": "tee-04-yellow-s",
+          "color": "Vàng",
           "size": "S",
           "stock": 4
         },
         {
-          "id": "tee-04-white-m",
-          "color": "Trắng",
+          "id": "tee-04-yellow-m",
+          "color": "Vàng",
           "size": "M",
           "stock": 5
         },
         {
-          "id": "tee-04-white-l",
-          "color": "Trắng",
+          "id": "tee-04-yellow-l",
+          "color": "Vàng",
           "size": "L",
           "stock": 1
         }
@@ -248,99 +257,103 @@
     },
     {
       "id": "tee-05",
-      "name": "Áo thun Dải Cát",
+      "name": "Áo Thun Sweet Starlight",
       "category": "tee",
       "price": 279000,
       "popularity": 44,
       "rating": 4.3,
-      "description": "Vải cotton dày vừa, gấu thẳng và vai ngang.",
+      "description": "Áo cổ tròn in hình cô bé tóc tết đội mũ len đen. Các ngôi sao trên mũ có màu hồng ở bản áo hồng và màu xanh ở bản áo trắng.",
       "featured": false,
       "status": "active",
       "images": [
         {
-          "src": "assets/images/products/tee-05-front.webp",
-          "alt": "Áo thun Dải Cát nhìn từ trước"
+          "color": "Hồng",
+          "src": "assets/images/products/tee-05-pink-front.webp",
+          "alt": "Áo Thun Sweet Starlight màu hồng – hình cô bé đội mũ đính sao hồng"
         },
         {
-          "src": "assets/images/products/tee-05-detail.webp",
-          "alt": "Chi tiết vải và đường may của Áo thun Dải Cát"
+          "color": "Trắng",
+          "src": "assets/images/products/tee-05-white-front.webp",
+          "alt": "Áo Thun Sweet Starlight màu trắng – hình cô bé đội mũ đính sao xanh"
         }
       ],
       "variants": [
         {
-          "id": "tee-05-cream-s",
-          "color": "Kem",
+          "id": "tee-05-pink-s",
+          "color": "Hồng",
+          "size": "S",
+          "stock": 4
+        },
+        {
+          "id": "tee-05-pink-m",
+          "color": "Hồng",
+          "size": "M",
+          "stock": 2
+        },
+        {
+          "id": "tee-05-pink-l",
+          "color": "Hồng",
+          "size": "L",
+          "stock": 1
+        },
+        {
+          "id": "tee-05-white-s",
+          "color": "Trắng",
           "size": "S",
           "stock": 2
         },
         {
-          "id": "tee-05-cream-m",
-          "color": "Kem",
+          "id": "tee-05-white-m",
+          "color": "Trắng",
           "size": "M",
           "stock": 6
         },
         {
-          "id": "tee-05-cream-l",
-          "color": "Kem",
+          "id": "tee-05-white-l",
+          "color": "Trắng",
           "size": "L",
           "stock": 4
-        },
-        {
-          "id": "tee-05-black-s",
-          "color": "Đen",
-          "size": "S",
-          "stock": 4
-        },
-        {
-          "id": "tee-05-black-m",
-          "color": "Đen",
-          "size": "M",
-          "stock": 2
-        },
-        {
-          "id": "tee-05-black-l",
-          "color": "Đen",
-          "size": "L",
-          "stock": 1
         }
       ]
     },
     {
       "id": "tee-06",
-      "name": "Áo thun Mộc",
+      "name": "Áo Thun Retro Flower",
       "category": "tee",
       "price": 219000,
       "popularity": 93,
       "rating": 4.5,
-      "description": "Áo tay ngắn phom thoải mái, cổ viền bo và tông màu trung tính.",
-      "featured": false,
+      "description": "Áo dáng rộng, vai thả với họa tiết bông hoa năm cánh ở ngực trái. Bản nâu phối hoa màu kem, bản xám phối hoa màu xanh.",
+      "featured": true,
       "status": "active",
       "images": [
         {
-          "src": "assets/images/products/tee-06-front.webp",
-          "alt": "Áo thun Mộc nhìn từ trước"
+          "color": "Nâu",
+          "src": "assets/images/products/tee-06-brown-front.webp",
+          "alt": "Áo Thun Retro Flower màu nâu – họa tiết hoa màu kem ở ngực trái"
         },
         {
-          "src": "assets/images/products/tee-06-detail.webp",
-          "alt": "Chi tiết vải và đường may của Áo thun Mộc"
+          "color": "Xám",
+          "src": "assets/images/products/tee-06-gray-front.webp",
+          "alt": "Áo Thun Retro Flower màu xám – họa tiết hoa màu xanh ở ngực trái"
         }
       ],
       "variants": [
         {
-          "id": "tee-06-olive-s",
-          "color": "Xanh ô liu",
+          "id": "tee-06-brown-s",
+          "color": "Nâu",
           "size": "S",
           "stock": 4
         },
         {
-          "id": "tee-06-olive-m",
-          "color": "Xanh ô liu",
+          "id": "tee-06-brown-m",
+          "color": "Nâu",
           "size": "M",
           "stock": 7
         },
         {
-          "id": "tee-06-olive-l",
-          "color": "Xanh ô liu",
+          "id": "tee-06-brown-l",
+          "color": "Nâu",
           "size": "L",
           "stock": 3
         },
@@ -362,26 +375,29 @@
           "size": "L",
           "stock": 3
         }
-      ]
+      ],
+      "featuredOrder": 3
     },
     {
       "id": "hoodie-01",
-      "name": "Hoodie Xám Mưa",
+      "name": "Hoodie Vintage 05",
       "category": "hoodie",
       "price": 349000,
       "popularity": 131,
       "rating": 4.7,
-      "description": "Nỉ da cá, túi trước liền thân và mũ có dây rút.",
+      "description": "Hoodie dáng rộng, vai thả, cổ tay và gấu áo bo gọn. Mặt sau in số 05 cỡ lớn, phối chữ viết tay.",
       "featured": true,
       "status": "active",
       "images": [
         {
-          "src": "assets/images/products/hoodie-01-front.webp",
-          "alt": "Hoodie Xám Mưa nhìn từ trước"
+          "color": "Xám",
+          "src": "assets/images/products/hoodie-01-gray-back.webp",
+          "alt": "Mặt sau Hoodie Vintage 05 màu xám in số 05 màu đen"
         },
         {
-          "src": "assets/images/products/hoodie-01-detail.webp",
-          "alt": "Chi tiết vải và đường may của Hoodie Xám Mưa"
+          "color": "Đen",
+          "src": "assets/images/products/hoodie-01-black-back.webp",
+          "alt": "Mặt sau Hoodie Vintage 05 màu đen in số 05 màu trắng"
         }
       ],
       "variants": [
@@ -421,103 +437,108 @@
           "size": "L",
           "stock": 2
         }
-      ]
+      ],
+      "featuredOrder": 2
     },
     {
       "id": "hoodie-02",
-      "name": "Hoodie Rừng Sớm",
+      "name": "Hoodie Lace Streetwear",
       "category": "hoodie",
       "price": 419000,
       "popularity": 181,
       "rating": 4.9,
-      "description": "Hoodie dáng rộng, vai hạ và cổ tay bo mềm.",
-      "featured": true,
+      "description": "Dải ren trắng chạy dọc hai tay áo, điểm nơ ở cổ và gần cổ tay. Mặt trước in chữ và họa tiết nhỏ ở ngực.",
+      "featured": false,
       "status": "active",
       "images": [
         {
-          "src": "assets/images/products/hoodie-02-front.webp",
-          "alt": "Hoodie Rừng Sớm nhìn từ trước"
+          "color": "Đỏ",
+          "src": "assets/images/products/hoodie-02-red-front.webp",
+          "alt": "Hoodie Lace Streetwear màu đỏ – mặt trước với nơ và viền ren trắng"
         },
         {
-          "src": "assets/images/products/hoodie-02-detail.webp",
-          "alt": "Chi tiết vải và đường may của Hoodie Rừng Sớm"
+          "color": "Đen",
+          "src": "assets/images/products/hoodie-02-black-front.webp",
+          "alt": "Hoodie Lace Streetwear màu đen – mặt trước với nơ và viền ren trắng"
         }
       ],
       "variants": [
         {
-          "id": "hoodie-02-olive-s",
-          "color": "Xanh ô liu",
-          "size": "S",
-          "stock": 3
-        },
-        {
-          "id": "hoodie-02-olive-m",
-          "color": "Xanh ô liu",
-          "size": "M",
-          "stock": 5
-        },
-        {
-          "id": "hoodie-02-olive-l",
-          "color": "Xanh ô liu",
-          "size": "L",
-          "stock": 0
-        },
-        {
-          "id": "hoodie-02-cream-s",
-          "color": "Kem",
+          "id": "hoodie-02-red-s",
+          "color": "Đỏ",
           "size": "S",
           "stock": 2
         },
         {
-          "id": "hoodie-02-cream-m",
-          "color": "Kem",
+          "id": "hoodie-02-red-m",
+          "color": "Đỏ",
           "size": "M",
           "stock": 4
         },
         {
-          "id": "hoodie-02-cream-l",
-          "color": "Kem",
+          "id": "hoodie-02-red-l",
+          "color": "Đỏ",
           "size": "L",
           "stock": 1
+        },
+        {
+          "id": "hoodie-02-black-s",
+          "color": "Đen",
+          "size": "S",
+          "stock": 3
+        },
+        {
+          "id": "hoodie-02-black-m",
+          "color": "Đen",
+          "size": "M",
+          "stock": 5
+        },
+        {
+          "id": "hoodie-02-black-l",
+          "color": "Đen",
+          "size": "L",
+          "stock": 0
         }
       ]
     },
     {
       "id": "hoodie-03",
-      "name": "Hoodie Cát Ấm",
+      "name": "Hoodie Zip Camo",
       "category": "hoodie",
       "price": 389000,
       "popularity": 87,
       "rating": 4.5,
-      "description": "Thiết kế chui đầu với gấu bo và túi trước rộng.",
+      "description": "Hoodie khóa kéo với mũ họa tiết rằn ri. Bản đen có logo nhỏ ở ngực, bản xám có số 90 và chữ HAVEN sau lưng.",
       "featured": false,
       "status": "active",
       "images": [
         {
-          "src": "assets/images/products/hoodie-03-front.webp",
-          "alt": "Hoodie Cát Ấm nhìn từ trước"
+          "color": "Đen",
+          "src": "assets/images/products/hoodie-03-black-front.webp",
+          "alt": "Hoodie Zip Camo màu đen – mặt trước với khóa kéo và mũ rằn ri"
         },
         {
-          "src": "assets/images/products/hoodie-03-detail.webp",
-          "alt": "Chi tiết vải và đường may của Hoodie Cát Ấm"
+          "color": "Xám",
+          "src": "assets/images/products/hoodie-03-gray-back.webp",
+          "alt": "Hoodie Zip Camo màu xám – mặt sau in số 90 và chữ HAVEN"
         }
       ],
       "variants": [
         {
-          "id": "hoodie-03-cream-s",
-          "color": "Kem",
+          "id": "hoodie-03-black-s",
+          "color": "Đen",
           "size": "S",
           "stock": 4
         },
         {
-          "id": "hoodie-03-cream-m",
-          "color": "Kem",
+          "id": "hoodie-03-black-m",
+          "color": "Đen",
           "size": "M",
           "stock": 7
         },
         {
-          "id": "hoodie-03-cream-l",
-          "color": "Kem",
+          "id": "hoodie-03-black-l",
+          "color": "Đen",
           "size": "L",
           "stock": 4
         },
@@ -543,40 +564,42 @@
     },
     {
       "id": "hoodie-04",
-      "name": "Hoodie Đêm Xanh",
+      "name": "Hoodie Shooting Star",
       "category": "hoodie",
       "price": 479000,
       "popularity": 104,
       "rating": 4.8,
-      "description": "Nỉ dày vừa, khóa kéo toàn thân và hai túi bên.",
+      "description": "Dãy ngôi sao nhỏ dần trải ngang lưng áo, bên dưới là dòng chữ STORM STU. Hình in màu đen trên áo xám và màu đỏ trên áo đen.",
       "featured": false,
       "status": "active",
       "images": [
         {
-          "src": "assets/images/products/hoodie-04-front.webp",
-          "alt": "Hoodie Đêm Xanh nhìn từ trước"
+          "color": "Xám",
+          "src": "assets/images/products/hoodie-04-gray-back.webp",
+          "alt": "Hoodie Shooting Star màu xám – mặt sau in dãy sao đen"
         },
         {
-          "src": "assets/images/products/hoodie-04-detail.webp",
-          "alt": "Chi tiết vải và đường may của Hoodie Đêm Xanh"
+          "color": "Đen",
+          "src": "assets/images/products/hoodie-04-black-back.webp",
+          "alt": "Hoodie Shooting Star màu đen – mặt sau in dãy sao đỏ"
         }
       ],
       "variants": [
         {
-          "id": "hoodie-04-navy-s",
-          "color": "Xanh navy",
+          "id": "hoodie-04-gray-s",
+          "color": "Xám",
           "size": "S",
           "stock": 2
         },
         {
-          "id": "hoodie-04-navy-m",
-          "color": "Xanh navy",
+          "id": "hoodie-04-gray-m",
+          "color": "Xám",
           "size": "M",
           "stock": 6
         },
         {
-          "id": "hoodie-04-navy-l",
-          "color": "Xanh navy",
+          "id": "hoodie-04-gray-l",
+          "color": "Xám",
           "size": "L",
           "stock": 4
         },
@@ -602,25 +625,45 @@
     },
     {
       "id": "hoodie-05",
-      "name": "Hoodie Sương Trắng",
+      "name": "Hoodie American 1776",
       "category": "hoodie",
       "price": 529000,
       "popularity": 36,
       "rating": 4.4,
-      "description": "Mũ hai lớp, thân áo đứng dáng và lớp trong mềm.",
+      "description": "Hoodie vai thả, tay rộng và gấu bo. Mặt lưng nổi bật với số 1776 phối họa tiết sao và sọc đỏ, trắng, xanh.",
       "featured": false,
       "status": "active",
       "images": [
         {
-          "src": "assets/images/products/hoodie-05-front.webp",
-          "alt": "Hoodie Sương Trắng nhìn từ trước"
+          "color": "Đen",
+          "src": "assets/images/products/hoodie-05-black-back.webp",
+          "alt": "Hoodie American 1776 màu đen – mặt sau in số 1776 phối sao và sọc"
         },
         {
-          "src": "assets/images/products/hoodie-05-detail.webp",
-          "alt": "Chi tiết vải và đường may của Hoodie Sương Trắng"
+          "color": "Trắng",
+          "src": "assets/images/products/hoodie-05-white-back.webp",
+          "alt": "Hoodie American 1776 màu trắng – mặt sau in số 1776 phối sao và sọc"
         }
       ],
       "variants": [
+        {
+          "id": "hoodie-05-black-s",
+          "color": "Đen",
+          "size": "S",
+          "stock": 1
+        },
+        {
+          "id": "hoodie-05-black-m",
+          "color": "Đen",
+          "size": "M",
+          "stock": 3
+        },
+        {
+          "id": "hoodie-05-black-l",
+          "color": "Đen",
+          "size": "L",
+          "stock": 2
+        },
         {
           "id": "hoodie-05-white-s",
           "color": "Trắng",
@@ -638,81 +681,65 @@
           "color": "Trắng",
           "size": "L",
           "stock": 1
-        },
-        {
-          "id": "hoodie-05-gray-s",
-          "color": "Xám",
-          "size": "S",
-          "stock": 1
-        },
-        {
-          "id": "hoodie-05-gray-m",
-          "color": "Xám",
-          "size": "M",
-          "stock": 3
-        },
-        {
-          "id": "hoodie-05-gray-l",
-          "color": "Xám",
-          "size": "L",
-          "stock": 2
         }
       ]
     },
     {
       "id": "hoodie-06",
-      "name": "Hoodie Bình Minh",
+      "name": "Hoodie Zip Baseball 26",
       "category": "hoodie",
       "price": 419000,
       "popularity": 67,
       "rating": 4.6,
-      "description": "Dáng suông với túi trước và dây rút cùng màu thân áo.",
+      "description": "Áo khoác có mũ và dây rút, sọc dọc mảnh từ thân áo đến tay. Số 26 màu xanh nằm hai bên đường khóa kéo phía trước.",
       "featured": false,
       "status": "active",
       "images": [
         {
-          "src": "assets/images/products/hoodie-06-front.webp",
-          "alt": "Hoodie Bình Minh nhìn từ trước"
+          "color": "Trắng",
+          "src": "assets/images/products/hoodie-06-white-front.webp",
+          "alt": "Hoodie Zip Baseball 26 màu trắng – mặt trước kẻ sọc dọc và in số 26"
         },
         {
-          "src": "assets/images/products/hoodie-06-detail.webp",
-          "alt": "Chi tiết vải và đường may của Hoodie Bình Minh"
+          "color": "Đen",
+          "src": "assets/images/products/hoodie-06-black-front.webp",
+          "alt": "Hoodie Zip Baseball 26 màu đen – mặt trước kẻ sọc dọc và in số 26"
         }
       ],
       "variants": [
         {
-          "id": "hoodie-06-cream-s",
-          "color": "Kem",
+          "id": "hoodie-06-white-s",
+          "color": "Trắng",
           "size": "S",
           "stock": 4
         },
         {
-          "id": "hoodie-06-cream-m",
-          "color": "Kem",
+          "id": "hoodie-06-white-m",
+          "color": "Trắng",
           "size": "M",
           "stock": 5
         },
         {
-          "id": "hoodie-06-cream-l",
-          "color": "Kem",
+          "id": "hoodie-06-white-l",
+          "color": "Trắng",
           "size": "L",
           "stock": 3
         },
         {
-          "id": "hoodie-06-navy-s",
-          "color": "Xanh navy",
+          "id": "hoodie-06-black-s",
+          "color": "Đen",
           "size": "S",
           "stock": 2
         },
         {
-          "id": "hoodie-06-navy-m",
-          "color": "Xanh navy",
+          "id": "hoodie-06-black-m",
+          "color": "Đen",
           "size": "M",
           "stock": 4
         },
         {
-          "id": "hoodie-06-navy-l",
-          "color": "Xanh navy",
+          "id": "hoodie-06-black-l",
+          "color": "Đen",
           "size": "L",
           "stock": 1
         }
