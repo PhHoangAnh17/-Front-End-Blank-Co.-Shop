@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 624 320">
+<defs><linearGradient id="cloth" x2="1" y2="1"><stop stop-color="#9a7156"/><stop offset="1" stop-color="#60422E"/></linearGradient>
+<pattern id="threads" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 1H5M1 0V5" stroke="#fff" stroke-opacity=".15"/></pattern><clipPath id="shirt"><path d="M86 78 L121 67 L199 67 L235 78 L267 113 L302 250 L266 263 L235 170 L238 268 H82 L85 170 L54 263 L18 250 L53 113 Z"/></clipPath></defs>
+<rect width="624" height="320" fill="#e8d8c4"/><rect x="98" y="26" width="424" height="268" rx="9" fill="url(#cloth)"/><rect x="98" y="26" width="424" height="268" rx="9" fill="url(#threads)"/><path d="M114 225H504 M114 231H504" stroke="#422D23" opacity=".48" stroke-dasharray="4 3"/></svg>
