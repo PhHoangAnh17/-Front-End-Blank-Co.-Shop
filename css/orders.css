@@ -1,1 +1,156 @@
 /* Kiểu riêng của trang Lịch sử đơn hàng. */
+
+.orders-document {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.orders-page {
+  flex: 1;
+  width: calc(100% - 36px);
+  max-width: 900px;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 48px) 0;
+}
+
+.orders-page h1,
+.orders-card h2 {
+  margin: 0 0 20px;
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.orders-page h1 {
+  font-size: clamp(32px, 4vw, 50px);
+}
+
+.orders-card h2 {
+  font-size: clamp(24px, 3vw, 32px);
+}
+
+.orders-card {
+  padding: clamp(16px, 3.5vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #FAF5EC;
+}
+
+.orders-table-wrap {
+  padding: 0;
+}
+
+.orders-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.orders-table th,
+.orders-table td {
+  padding: 12px 16px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.orders-table thead th {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.orders-table tbody tr {
+  border-top: 1px solid var(--line);
+}
+
+.order-number {
+  overflow-wrap: anywhere;
+}
+
+.order-total {
+  color: var(--earth);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.orders-action,
+.orders-detail-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--earth);
+  border-radius: 4px;
+  font: inherit;
+}
+
+.orders-action {
+  background: var(--earth);
+  color: var(--paper);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.orders-action:hover {
+  background: var(--ink);
+}
+
+.orders-detail-button {
+  background: var(--paper);
+  color: var(--earth);
+  cursor: pointer;
+}
+
+.orders-detail-button:hover {
+  background: var(--surface);
+}
+
+#order-details {
+  margin-top: 16px;
+}
+
+.order-detail-items {
+  margin: 0 0 16px;
+  padding-left: 20px;
+}
+
+.order-detail-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--earth);
+  font-weight: 700;
+}
+
+.order-detail-total dd {
+  margin: 0;
+  text-align: right;
+}
+
+.orders-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 550px) {
+  .orders-table th,
+  .orders-table td {
+    padding: 8px 5px;
+    font-size: 13px;
+  }
+
+  .orders-table .orders-detail-button {
+    padding: 5px 4px;
+    gap: 4px;
+    text-align: left;
+  }
+}

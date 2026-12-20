@@ -1,162 +1,121 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blank &amp; Co. | Lịch sử đơn hàng</title>
-
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/orders.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lịch sử đơn hàng | Blank &amp; Co.</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/orders.css">
+  <script type="module" src="js/shared/header.js"></script>
+  <script type="module" src="js/orders/orders.js"></script>
 </head>
-
-<body>
-
-    <!-- HEADER -->
-    <header class="site-header">
-        <a class="site-brand" href="index.html">Blank &amp; Co.</a>
-
-        <nav class="site-nav" aria-label="Điều hướng chính">
-            <ul>
-                <li><a href="index.html">Trang chủ</a></li>
-                <li><a href="catalog.html?category=tee">Áo thun</a></li>
-                <li><a href="catalog.html?category=hoodie">Hoodie</a></li>
-            </ul>
+<body class="orders-document">
+  <header class="site-header">
+    <div class="header-inner">
+      <details class="mobile-menu">
+        <summary aria-label="Menu danh mục"><span class="menu-icon" aria-hidden="true"></span></summary>
+        <nav aria-label="Danh mục trên điện thoại">
+          <a href="catalog.html?category=tee">Áo thun</a>
+          <a href="catalog.html?category=hoodie">Hoodie</a>
         </nav>
+      </details>
 
-        <div class="header-actions">
-            <details class="account-menu">
-                <summary>Tài khoản</summary>
+      <a class="site-brand" href="index.html">Blank &amp; Co.</a>
 
-                <ul>
-                    <li><a href="account.html">Tài khoản</a></li>
-
-                    <li>
-                        <a href="orders.html" aria-current="page">
-                            Lịch sử đơn hàng
-                        </a>
-                    </li>
-
-                    <li>
-                        <button type="button" id="logout-btn">
-                            Đăng xuất
-                        </button>
-                    </li>
-                </ul>
-            </details>
-
-            <a class="cart-link" href="cart.html">
-                Giỏ hàng (<span id="cart-count">0</span>)
-            </a>
-        </div>
-    </header>
-
-    <!-- MAIN -->
-    <main id="main-content">
-
-        <section class="orders-page" aria-labelledby="orders-title">
-
-            <p class="page-label">Tài khoản</p>
-
-            <h1 id="orders-title">Lịch sử đơn hàng</h1>
-
-            <!-- Danh sách đơn hàng -->
-            <section class="orders-container">
-
-                <h2 id="order-list-title">Đơn hàng của tôi</h2>
-
-                <div class="table-container">
-
-                    <table class="order-table" aria-labelledby="order-list-title">
-
-                        <thead>
-                            <tr>
-                                <th scope="col">Mã đơn</th>
-                                <th scope="col">Ngày đặt</th>
-                                <th scope="col">Tổng tiền</th>
-                                <th scope="col">Thao tác</th>
-                            </tr>
-                        </thead>
-
-                        <tbody id="order-list-body">
-                            <!-- JavaScript hiển thị đơn hàng của tài khoản -->
-                        </tbody>
-
-                    </table>
-
-                </div>
-
-                <!-- Trường hợp chưa có đơn hàng -->
-                <div class="empty-orders" id="empty-orders" hidden>
-                    <p>Chưa có đơn hàng.</p>
-
-                    <a href="catalog.html" class="button-link">
-                        Tiếp tục mua sắm
-                    </a>
-                </div>
-
-                <!-- Chi tiết đơn hàng -->
-                <section class="order-detail" id="order-detail" hidden>
-
-                    <div class="order-detail-header">
-                        <h3>
-                            Chi tiết đơn hàng
-                            <span id="order-id"></span>
-                        </h3>
-
-                        <button type="button" id="close-detail-btn">
-                            Thu gọn ↑
-                        </button>
-                    </div>
-
-                    <!-- Phương thức thanh toán -->
-                    <p id="payment-method"></p>
-
-                    <!-- Danh sách sản phẩm trong đơn hàng -->
-                    <ul class="order-items" id="order-items">
-                        <!-- JavaScript hiển thị tên, màu, size, số lượng và giá -->
-                    </ul>
-
-                    <!-- Tổng kết đơn hàng -->
-                    <dl class="order-summary">
-
-                        <dt>Tạm tính</dt>
-                        <dd id="order-subtotal"></dd>
-
-                        <dt>Giảm giá</dt>
-                        <dd id="order-discount"></dd>
-
-                        <dt>Phí giao hàng</dt>
-                        <dd id="shipping-fee"></dd>
-
-                        <dt>Tổng tiền</dt>
-                        <dd id="order-total"></dd>
-
-                    </dl>
-
-                </section>
-
-                <!-- Thông báo trạng thái -->
-                <p id="order-message" role="status"></p>
-
-            </section>
-
-        </section>
-
-    </main>
-
-    <!-- FOOTER -->
-    <footer class="site-footer">
-
-        <a class="site-brand" href="index.html">Blank &amp; Co.</a>
-
-        <ul class="footer-links">
-            <li>Liên hệ</li>
-            <li>Chính sách đổi trả</li>
+      <nav class="site-nav" aria-label="Điều hướng chính">
+        <ul>
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="catalog.html?category=tee">Áo thun</a></li>
+          <li><a href="catalog.html?category=hoodie">Hoodie</a></li>
         </ul>
+      </nav>
 
-    </footer>
+      <div class="header-actions">
+        <details class="account-menu">
+          <summary>Tài khoản</summary>
+          <ul>
+            <li><a href="account.html">Đăng nhập hoặc đăng ký</a></li>
+            <li><a href="orders.html" aria-current="page">Lịch sử đơn hàng</a></li>
+          </ul>
+        </details>
+        <a class="cart-link" href="cart.html" aria-labelledby="cart-label cart-count">
+          <span class="cart-icon" aria-hidden="true"></span>
+          <span class="cart-label" id="cart-label">Giỏ hàng</span>
+          <span class="cart-count" id="cart-count">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
 
+  <main class="orders-page" id="main-content">
+    <h1 id="orders-title">Đơn hàng của tôi</h1>
+
+    <section class="orders-card" id="orders-guest" aria-labelledby="orders-guest-title">
+      <h2 id="orders-guest-title">Đăng nhập để xem đơn hàng</h2>
+      <a class="orders-action" href="account.html?next=orders">
+        Đăng nhập <span aria-hidden="true">→</span>
+      </a>
+    </section>
+
+    <section class="orders-card" id="orders-empty" aria-labelledby="orders-empty-title" hidden>
+      <h2 id="orders-empty-title">Chưa có đơn hàng</h2>
+      <a class="orders-action" href="catalog.html">
+        Tiếp tục mua sắm <span aria-hidden="true">→</span>
+      </a>
+    </section>
+
+    <div id="orders-history" hidden>
+      <div class="orders-card orders-table-wrap">
+        <table class="orders-table">
+          <caption class="orders-visually-hidden">Lịch sử đơn hàng của tài khoản</caption>
+          <thead>
+            <tr>
+              <th scope="col">Mã đơn</th>
+              <th scope="col">Ngày đặt</th>
+              <th scope="col">Tổng tiền</th>
+              <th scope="col">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="orders-list"></tbody>
+        </table>
+      </div>
+
+      <template id="order-row-template">
+        <tr>
+          <th scope="row" class="order-number"></th>
+          <td><time class="order-date"></time></td>
+          <td class="order-total"></td>
+          <td>
+            <button class="orders-detail-button" type="button" aria-controls="order-details" aria-expanded="false">
+              Xem chi tiết <span aria-hidden="true">↓</span>
+            </button>
+          </td>
+        </tr>
+      </template>
+
+      <section class="orders-card" id="order-details" aria-labelledby="order-details-title" hidden>
+        <h2 id="order-details-title" tabindex="-1">Chi tiết đơn hàng</h2>
+        <ul class="order-detail-items" id="order-detail-items"></ul>
+        <dl class="order-detail-total">
+          <dt>Tổng tiền</dt>
+          <dd id="order-detail-total"></dd>
+        </dl>
+        <button class="orders-detail-button" id="order-details-close" type="button">
+          Thu gọn <span aria-hidden="true">↑</span>
+        </button>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="site-brand" href="index.html">Blank &amp; Co.</a>
+      <!-- Gắn liên kết khi nhóm có thông tin liên hệ và chính sách đổi trả. -->
+      <ul class="footer-links">
+        <li>Liên hệ</li>
+        <li>Chính sách đổi trả</li>
+      </ul>
+    </div>
+  </footer>
 </body>
-
 </html>
