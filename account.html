@@ -3,94 +3,125 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Blank &amp; Co | Tài khoản</title>
+  <title>Tài khoản | Blank &amp; Co.</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/account.css">
+  <script type="module" src="js/shared/header.js"></script>
+  <script type="module" src="js/checkout/account.js"></script>
 </head>
-<body>
+<body class="account-document">
   <header class="site-header">
-    <a class="site-brand" href="index.html">Blank &amp; Co Shop</a>
-
-    <nav class="site-nav" aria-label="Điều hướng chính">
-      <ul>
-        <li><a href="index.html">Trang chủ</a></li>
-        <li><a href="catalog.html?category=tee">Áo thun</a></li>
-        <li><a href="catalog.html?category=hoodie">Hoodie</a></li>
-      </ul>
-    </nav>
-
-    <div class="header-actions">
-      <details class="account-menu">
-        <summary>Tài khoản</summary>
-        <ul>
-          <li><a href="account.html">Đăng nhập hoặc đăng ký</a></li>
-          <li><a href="orders.html">Lịch sử đơn hàng</a></li>
-        </ul>
+    <div class="header-inner">
+      <details class="mobile-menu">
+        <summary aria-label="Menu danh mục"><span class="menu-icon" aria-hidden="true"></span></summary>
+        <nav aria-label="Danh mục trên điện thoại">
+          <a href="catalog.html?category=tee">Áo thun</a>
+          <a href="catalog.html?category=hoodie">Hoodie</a>
+        </nav>
       </details>
-      <a class="cart-link" href="cart.html">Giỏ hàng (<span id="cart-count">2</span>)</a>
+
+      <a class="site-brand" href="index.html">Blank &amp; Co.</a>
+
+      <nav class="site-nav" aria-label="Điều hướng chính">
+        <ul>
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="catalog.html?category=tee">Áo thun</a></li>
+          <li><a href="catalog.html?category=hoodie">Hoodie</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <details class="account-menu">
+          <summary>Tài khoản</summary>
+          <ul>
+            <li><a href="account.html" aria-current="page">Đăng nhập hoặc đăng ký</a></li>
+            <li><a href="orders.html">Lịch sử đơn hàng</a></li>
+          </ul>
+        </details>
+        <a class="cart-link" href="cart.html" aria-labelledby="cart-label cart-count">
+          <span class="cart-icon" aria-hidden="true"></span>
+          <span class="cart-label" id="cart-label">Giỏ hàng</span>
+          <span class="cart-count" id="cart-count">0</span>
+        </a>
+      </div>
     </div>
   </header>
 
-  <main id="main-content">
-    <section class="account-page" aria-labelledby="account-title">
-      <h1 class="visually-hidden" id="account-title">Tài khoản</h1>
+  <main class="account-page" id="main-content">
+    <h1 id="account-title">Tài khoản</h1>
 
-      <div class="account-box">
-        <nav class="account-tabs" aria-label="Chuyển đăng nhập hoặc đăng ký">
-          <a href="#login-panel" aria-current="page">Đăng nhập</a>
-          <a href="#register-panel">Đăng ký</a>
-        </nav>
+    <nav class="account-tabs" aria-label="Biểu mẫu tài khoản">
+      <a href="#login-panel">Đăng nhập</a>
+      <a href="#register-panel">Đăng ký</a>
+    </nav>
 
-        <section id="login-panel" aria-labelledby="login-title">
-          <h2 class="visually-hidden" id="login-title">Đăng nhập</h2>
-          <form id="login-form">
-          <div class="form-field">
-            <label for="login-email">Email</label>
-            <input id="login-email" name="login-email" type="email" autocomplete="email" value="khach@example.com">
-          </div>
-          <div class="form-field">
-            <label for="login-password">Mật khẩu</label>
-            <input id="login-password" name="login-password" type="password" autocomplete="current-password" value="12345678" aria-describedby="login-password-error" aria-invalid="true">
-            <p class="field-error" id="login-password-error" role="alert">Mật khẩu chưa đúng.</p>
-          </div>
-            <button type="button">Đăng nhập</button>
-          </form>
-          <p class="form-note">Từ Giỏ hàng → quay lại Thanh toán. Từ menu Tài khoản → Trang chủ.</p>
-        </section>
-
-        <section id="register-panel" aria-labelledby="register-title">
-          <h2 class="visually-hidden" id="register-title">Đăng ký</h2>
-          <form id="register-form">
+    <div class="account-forms">
+      <section id="register-panel" aria-labelledby="register-title">
+        <h2 id="register-title">Đăng ký</h2>
+        <form id="register-form" method="post">
           <div class="form-field">
             <label for="register-name">Họ tên</label>
-            <input id="register-name" name="register-name" type="text" autocomplete="name">
+            <input id="register-name" name="register-name" type="text" autocomplete="name"
+                   placeholder="Nguyễn Minh An" required>
           </div>
           <div class="form-field">
             <label for="register-email">Email</label>
-            <input id="register-email" name="register-email" type="email" autocomplete="email">
+            <input id="register-email" name="register-email" type="email" autocomplete="email"
+                   placeholder="khach@example.com" required>
           </div>
           <div class="form-field">
             <label for="register-password">Mật khẩu</label>
-            <input id="register-password" name="register-password" type="password" autocomplete="new-password">
+            <input id="register-password" name="register-password" type="password"
+                   autocomplete="new-password" required minlength="6">
           </div>
           <div class="form-field">
             <label for="register-confirm">Nhập lại mật khẩu</label>
-            <input id="register-confirm" name="register-confirm" type="password" autocomplete="new-password">
+            <input id="register-confirm" name="register-confirm" type="password"
+                   autocomplete="new-password" required minlength="6">
           </div>
-            <button type="button">Tạo tài khoản</button>
-          </form>
-          <p class="form-note">Tạo tài khoản xong → Đăng nhập.</p>
-        </section>
+          <p id="register-feedback" class="form-feedback" role="status"></p>
+          <button class="account-submit" type="submit" disabled>Tạo tài khoản</button>
+        </form>
+      </section>
+
+      <section id="login-panel" aria-labelledby="login-title">
+        <h2 id="login-title">Đăng nhập</h2>
+        <form id="login-form" method="post">
+          <div class="form-field">
+            <label for="login-email">Email</label>
+            <input id="login-email" name="login-email" type="email" autocomplete="email"
+                   placeholder="khach@example.com" required>
+          </div>
+          <div class="form-field">
+            <label for="login-password">Mật khẩu</label>
+            <input id="login-password" name="login-password" type="password"
+                   autocomplete="current-password" required>
+          </div>
+          <p id="login-feedback" class="form-feedback" role="status"></p>
+          <button class="account-submit" type="submit" disabled>Đăng nhập</button>
+        </form>
+      </section>
+    </div>
+
+    <section class="account-signed-in" id="account-signed-in" aria-labelledby="signed-in-name" hidden>
+      <h2 id="signed-in-name"></h2>
+      <p id="signed-in-email"></p>
+      <div class="account-session-actions">
+        <a id="signed-in-link" href="orders.html">Lịch sử đơn hàng</a>
+        <button type="button" data-sign-out>Đăng xuất</button>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <a class="site-brand" href="index.html">Blank &amp; Co Shop</a>
-    <!-- Gắn liên kết khi nhóm có thông tin liên hệ và chính sách đổi trả. -->
-    <ul class="footer-links">
-      <li>Liên hệ</li>
-      <li>Chính sách đổi trả</li>
-    </ul>
+    <div class="footer-inner">
+      <a class="site-brand" href="index.html">Blank &amp; Co.</a>
+      <!-- Gắn liên kết khi nhóm có thông tin liên hệ và chính sách đổi trả. -->
+      <ul class="footer-links">
+        <li>Liên hệ</li>
+        <li>Chính sách đổi trả</li>
+      </ul>
+    </div>
   </footer>
 </body>
 </html>
