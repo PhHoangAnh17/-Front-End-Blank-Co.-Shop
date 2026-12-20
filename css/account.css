@@ -1,1 +1,159 @@
 /* Kiểu riêng của trang Tài khoản. */
+
+.account-document {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.account-page {
+  flex: 1;
+  width: calc(100% - 36px);
+  max-width: 480px;
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 48px) 0;
+}
+
+.account-page h1,
+.account-forms h2 {
+  margin: 0 0 20px;
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.account-page h1 {
+  font-size: clamp(36px, 5vw, 50px);
+}
+
+.account-forms h2 {
+  font-size: 30px;
+}
+
+.account-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.account-tabs a {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.account-tabs a:hover {
+  border-color: var(--earth);
+  background: var(--surface);
+}
+
+.account-forms > section {
+  padding: clamp(18px, 4vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #FAF5EC;
+}
+
+#register-panel {
+  display: none;
+}
+
+#register-panel:target {
+  display: block;
+}
+
+#register-panel:target ~ #login-panel {
+  display: none;
+}
+
+.account-forms form {
+  display: grid;
+  gap: 14px;
+}
+
+.account-forms label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.account-forms input,
+.account-submit {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.account-forms input::placeholder {
+  color: var(--muted);
+}
+
+.account-submit {
+  margin-top: 4px;
+  border-color: var(--earth);
+  background: var(--earth);
+  color: var(--paper);
+  font-weight: 650;
+}
+
+.account-submit:disabled {
+  opacity: 0.72;
+}
+
+.account-tabs[hidden] {
+  display: none;
+}
+
+.account-signed-in {
+  padding: clamp(18px, 4vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #FAF5EC;
+}
+
+.account-signed-in h2 {
+  margin: 0;
+  font: 400 30px/1.1 var(--serif);
+}
+
+.account-signed-in p {
+  overflow-wrap: anywhere;
+}
+
+.account-session-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.account-session-actions a {
+  color: var(--earth);
+}
+
+.account-session-actions button {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
