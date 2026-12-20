@@ -1,224 +1,246 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blank &amp; Co. | Quản trị</title>
-
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/admin.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quản trị | Blank &amp; Co.</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script type="module" src="js/shared/header.js"></script>
+  <script type="module" src="js/admin/admin.js"></script>
 </head>
+<body class="admin-document">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="index.html">Blank &amp; Co.</a>
+      <a class="admin-back" href="index.html">← Về cửa hàng</a>
+      <div class="admin-user" hidden>
+        <span>Admin</span>
+        <button type="button" data-sign-out>Đăng xuất</button>
+      </div>
+    </div>
+  </header>
 
-<body>
+  <main class="admin-page" id="main-content">
+    <h1>Quản trị</h1>
+    <div id="admin-access">
+      <p id="admin-access-status" role="status">Đang kiểm tra tài khoản…</p>
+      <a id="admin-account" href="account.html?next=admin">Về Tài khoản</a>
+    </div>
 
-    <!-- HEADER -->
-    <header class="site-header">
-        <a class="site-brand" href="index.html">Blank &amp; Co.</a>
+    <div id="admin-content" hidden>
+      <input class="admin-radio" type="radio" name="admin-view" id="show-products" aria-controls="admin-products" checked>
+      <input class="admin-radio" type="radio" name="admin-view" id="show-orders" aria-controls="admin-orders">
+      <div class="admin-tabs">
+        <label for="show-products">Sản phẩm</label>
+        <label for="show-orders">Đơn hàng</label>
+        <span>Dữ liệu mẫu</span>
+      </div>
 
-        <nav class="site-nav" aria-label="Điều hướng chính">
-            <ul>
-                <li><a href="index.html">Về cửa hàng</a></li>
-                <li><a href="catalog.html?category=tee">Áo thun</a></li>
-                <li><a href="catalog.html?category=hoodie">Hoodie</a></li>
-            </ul>
-        </nav>
+      <!-- Tờ 10. Dùng ba sản phẩm mẫu của shop để kiểm tra bố cục. -->
+      <section id="admin-products" aria-labelledby="products-title">
+        <div class="admin-card">
+          <div class="admin-toolbar">
+            <h2 id="products-title">Danh sách sản phẩm</h2>
+            <a class="admin-button primary" href="#product-name">+ Thêm sản phẩm</a>
+          </div>
+          <table class="admin-table admin-list" aria-labelledby="products-title">
+            <thead>
+              <tr>
+                <th scope="col">Tên áo</th>
+                <th scope="col">Tồn kho</th>
+                <th scope="col">Giá (đ)</th>
+                <th scope="col">Danh mục</th>
+                <th scope="col">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="product-rows">
+              <tr>
+                <th scope="row">Áo thun Phố Đêm</th>
+                <td data-label="Tồn kho">29</td>
+                <td data-label="Giá">219.000 đ</td>
+                <td data-label="Danh mục">Áo thun</td>
+                <td class="admin-actions">
+                  <button type="button" disabled>Sửa</button>
+                  <button type="button" disabled>Xóa</button>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Hoodie Xám Mưa</th>
+                <td data-label="Tồn kho">36</td>
+                <td data-label="Giá">349.000 đ</td>
+                <td data-label="Danh mục">Hoodie</td>
+                <td class="admin-actions">
+                  <button type="button" disabled>Sửa</button>
+                  <button type="button" disabled>Xóa</button>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Áo thun Trắng Mây</th>
+                <td data-label="Tồn kho">38</td>
+                <td data-label="Giá">159.000 đ</td>
+                <td data-label="Danh mục">Áo thun</td>
+                <td class="admin-actions">
+                  <button type="button" disabled>Sửa</button>
+                  <button type="button" disabled>Xóa</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
 
-        <div class="header-actions">
-            <details class="account-menu">
-                <summary>Admin</summary>
-                <ul>
-                    <li><a href="account.html">Tài khoản</a></li>
-                    <li><a href="admin.html">Quản trị</a></li>
-                    <li><button type="button" id="logout-btn">Đăng xuất</button></li>
-                </ul>
-            </details>
-
-            <a class="cart-link" href="cart.html">
-                Giỏ hàng (<span id="cart-count">0</span>)
-            </a>
+          <table class="admin-table stock-table">
+            <caption>Tồn theo màu và size · Áo thun Phố Đêm</caption>
+            <thead>
+              <tr>
+                <th scope="col">Màu</th>
+                <th scope="col">S</th>
+                <th scope="col">M</th>
+                <th scope="col">L</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Đen</th><td>6</td><td>12</td><td>5</td></tr>
+              <tr><th scope="row">Xám</th><td>2</td><td>4</td><td class="sold-out">0 · Hết hàng</td></tr>
+            </tbody>
+          </table>
         </div>
-    </header>
 
-    <!-- MAIN -->
-    <main id="main-content" class="admin-page">
+        <!-- Biểu mẫu dùng chung cho Thêm và Sửa. -->
+        <form class="admin-card" id="product-form" aria-labelledby="form-title">
+          <h2 id="form-title">Thêm sản phẩm</h2>
+          <div class="admin-field">
+            <label for="product-name">Tên sản phẩm</label>
+            <input id="product-name" name="name" required>
+          </div>
+          <div class="admin-pair">
+            <div class="admin-field">
+              <label for="product-price">Giá (đ)</label>
+              <input type="number" id="product-price" name="price" min="1" required>
+            </div>
+            <div class="admin-field">
+              <label for="product-category">Danh mục</label>
+              <select id="product-category" name="category" required>
+                <option value="tee">Áo thun</option>
+                <option value="hoodie">Hoodie</option>
+              </select>
+            </div>
+          </div>
+          <div class="admin-field">
+            <label for="product-colors">Hai màu sản phẩm</label>
+            <input id="product-colors" name="colors" placeholder="Trắng, Đen" required>
+          </div>
+          <div class="admin-field">
+            <label for="product-image-1">Ảnh mặt trước · Màu thứ nhất (ảnh đại diện)</label>
+            <input id="product-image-1" name="image1" placeholder="assets/images/products/tee-01-white-front.webp" required>
+          </div>
+          <div class="admin-field">
+            <label for="product-image-2">Ảnh mặt trước · Màu thứ hai</label>
+            <input id="product-image-2" name="image2" placeholder="assets/images/products/tee-01-black-front.webp" required>
+          </div>
+          <div class="admin-field">
+            <label for="product-sizes">Size</label>
+            <input id="product-sizes" name="sizes" placeholder="S, M, L" required>
+          </div>
+          <div class="admin-field">
+            <label for="product-stock">Tồn kho mỗi biến thể mới</label>
+            <input type="number" id="product-stock" name="stock" min="0" value="8" required>
+          </div>
+          <div class="admin-field">
+            <label for="product-description">Mô tả</label>
+            <textarea id="product-description" name="description" rows="3" required></textarea>
+          </div>
+          <div class="admin-form-actions">
+            <button class="admin-button primary" type="submit" disabled>Lưu</button>
+            <button class="admin-button" type="reset">Hủy</button>
+          </div>
+          <p class="form-feedback">Đang xem mẫu. Chức năng lưu, sửa và xóa chưa được bật.</p>
+        </form>
+      </section>
 
-        <h1>Quản trị</h1>
-
-        <!-- Thanh điều hướng quản trị -->
-        <nav class="admin-tabs" aria-label="Chức năng quản trị">
-            <a href="#product-management" id="product-tab">Sản phẩm</a>
-            <a href="#order-management" id="order-tab">Đơn hàng</a>
-        </nav>
-
-        <!-- QUẢN LÝ SẢN PHẨM -->
-        <section id="product-management" class="admin-layout">
-
-            <!-- Danh sách sản phẩm -->
-            <section class="product-list">
-                <div class="section-header">
-                    <h2>Danh sách sản phẩm</h2>
-                    <button type="button" id="add-product-btn">
-                        + Thêm sản phẩm
-                    </button>
-                </div>
-
-                <table class="product-table">
-                    <thead>
-                        <tr>
-                            <th scope="col">Tên áo</th>
-                            <th scope="col">Giá (đ)</th>
-                            <th scope="col">Danh mục</th>
-                            <th scope="col">Tồn kho</th>
-                            <th scope="col">Thao tác</th>
-                        </tr>
-                    </thead>
-
-                    <tbody id="product-list-body">
-                        <!-- JavaScript hiển thị sản phẩm và nút Sửa, Xóa -->
-                    </tbody>
-                </table>
-
-                <!-- Tồn kho theo màu và kích thước -->
-                <table class="stock-table">
-                    <caption id="stock-title">Tồn theo màu và size</caption>
-
-                    <thead>
-                        <tr>
-                            <th scope="col">Màu</th>
-                            <th scope="col">S</th>
-                            <th scope="col">M</th>
-                            <th scope="col">L</th>
-                            <th scope="col">XL</th>
-                        </tr>
-                    </thead>
-
-                    <tbody id="stock-list-body">
-                        <!-- JavaScript hiển thị tồn kho từng biến thể -->
-                    </tbody>
-                </table>
-            </section>
-
-            <!-- FORM THÊM VÀ SỬA SẢN PHẨM -->
-            <section class="product-editor">
-                <h2 id="product-form-title">Thêm sản phẩm</h2>
-
-                <form id="product-form">
-                    <input type="hidden" id="product-id" name="productId">
-
-                    <div class="form-field">
-                        <label for="product-name">Tên sản phẩm</label>
-                        <input type="text" id="product-name" name="name" required>
-                    </div>
-
-                    <div class="form-row">
-                        <div class="form-field">
-                            <label for="product-price">Giá (đ)</label>
-                            <input type="number" id="product-price"
-                                   name="price" min="1" required>
-                        </div>
-
-                        <div class="form-field">
-                            <label for="product-category">Danh mục</label>
-                            <select id="product-category" name="category" required>
-                                <option value="tee">Áo thun</option>
-                                <option value="hoodie">Hoodie</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="form-field">
-                        <label for="product-image">Ảnh minh họa mẫu</label>
-                        <select id="product-image" name="imagePreset">
-                            <option value="default">Theo danh mục</option>
-                            <option value="tee-basic">Áo thun trơn</option>
-                            <option value="tee-striped">Áo thun kẻ</option>
-                            <option value="hoodie-basic">Hoodie trơn</option>
-                        </select>
-                    </div>
-
-                    <div class="form-field">
-                        <label for="product-images">Đường dẫn hình ảnh</label>
-                        <textarea id="product-images" name="images" rows="2"
-                                  placeholder="Mỗi dòng một đường dẫn ảnh"></textarea>
-                    </div>
-
-                    <div class="form-row">
-                        <div class="form-field">
-                            <label for="product-color">Màu</label>
-                            <input type="text" id="product-color" name="color"
-                                   placeholder="Đen, Trắng" required>
-                        </div>
-
-                        <div class="form-field">
-                            <label for="product-size">Size</label>
-                            <input type="text" id="product-size" name="size"
-                                   placeholder="S, M, L, XL" required>
-                        </div>
-                    </div>
-
-                    <div class="form-field">
-                        <label for="product-stock">Tồn kho mỗi biến thể mới</label>
-                        <input type="number" id="product-stock" name="stock"
-                               min="0" value="8" required>
-                    </div>
-
-                    <div class="form-field">
-                        <label for="product-description">Mô tả</label>
-                        <textarea id="product-description" name="description"
-                                  rows="4" required></textarea>
-                    </div>
-
-                    <p id="product-message" role="status"></p>
-
-                    <div class="form-actions">
-                        <button type="submit" id="save-btn">Lưu</button>
-                        <button type="reset" id="cancel-btn">Hủy</button>
-                    </div>
-                </form>
-            </section>
-
+      <!-- Tờ 11. Các đơn minh họa không ghi vào lịch sử mua hàng. -->
+      <section class="admin-card" id="admin-orders" aria-labelledby="orders-title">
+        <h2 id="orders-title">Danh sách đơn hàng</h2>
+        <table class="admin-table admin-list" id="order-list" aria-labelledby="orders-title">
+          <thead>
+            <tr>
+              <th scope="col">Mã đơn</th>
+              <th scope="col">Ngày đặt</th>
+              <th scope="col">Khách hàng</th>
+              <th scope="col">Tổng tiền</th>
+              <th scope="col">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">DH-001</th>
+              <td data-label="Ngày đặt">10/12/2026</td>
+              <td data-label="Khách hàng">Nguyễn Minh An</td>
+              <td data-label="Tổng tiền" class="order-total">318.000 đ</td>
+              <td><a href="#order-001" aria-label="Xem chi tiết DH-001">Xem chi tiết ↓</a></td>
+            </tr>
+            <tr>
+              <th scope="row">DH-000</th>
+              <td data-label="Ngày đặt">08/12/2026</td>
+              <td data-label="Khách hàng">Nguyễn Minh An</td>
+              <td data-label="Tổng tiền" class="order-total">349.000 đ</td>
+              <td><a href="#order-000" aria-label="Xem chi tiết DH-000">Xem chi tiết ↓</a></td>
+            </tr>
+            <tr>
+              <th scope="row">DH-002</th>
+              <td data-label="Ngày đặt">07/12/2026</td>
+              <td data-label="Khách hàng">Trần Anh Tú</td>
+              <td data-label="Tổng tiền" class="order-total">219.000 đ</td>
+              <td><a href="#order-002" aria-label="Xem chi tiết DH-002">Xem chi tiết ↓</a></td>
+            </tr>
+          </tbody>
+        </table>
+        <section class="admin-detail" id="order-001" tabindex="-1">
+          <div class="admin-toolbar">
+            <h3>Chi tiết DH-001</h3>
+            <a href="#order-list">Thu gọn ↑</a>
+          </div>
+          <p>Nguyễn Minh An · Thanh toán khi nhận hàng</p>
+          <ul>
+            <li>Áo thun Trắng Mây · Trắng · M × 1 <span>159.000 đ</span></li>
+            <li>Áo thun Trắng Mây · Trắng · L × 1 <span>159.000 đ</span></li>
+          </ul>
+          <p class="order-total">Tổng tiền <strong>318.000 đ</strong></p>
         </section>
-
-        <!-- QUẢN LÝ ĐƠN HÀNG -->
-        <section id="order-management" class="admin-orders">
-            <h2>Danh sách đơn hàng</h2>
-
-            <table class="order-table">
-                <thead>
-                    <tr>
-                        <th scope="col">Mã đơn</th>
-                        <th scope="col">Ngày đặt</th>
-                        <th scope="col">Khách hàng</th>
-                        <th scope="col">Tổng tiền</th>
-                        <th scope="col">Thao tác</th>
-                    </tr>
-                </thead>
-
-                <tbody id="order-list-body">
-                    <!-- JavaScript hiển thị danh sách đơn hàng -->
-                </tbody>
-            </table>
-
-            <!-- Chi tiết đơn hàng -->
-            <section id="order-detail" hidden>
-                <h3>Chi tiết đơn hàng</h3>
-                <div id="order-detail-content"></div>
-                <button type="button" id="close-detail-btn">Quay lại</button>
-            </section>
+        <section class="admin-detail" id="order-000" tabindex="-1">
+          <div class="admin-toolbar">
+            <h3>Chi tiết DH-000</h3>
+            <a href="#order-list">Thu gọn ↑</a>
+          </div>
+          <p>Nguyễn Minh An · Thanh toán khi nhận hàng</p>
+          <ul>
+            <li>Hoodie Xám Mưa · Xám · L × 1 <span>349.000 đ</span></li>
+          </ul>
+          <p class="order-total">Tổng tiền <strong>349.000 đ</strong></p>
         </section>
+        <section class="admin-detail" id="order-002" tabindex="-1">
+          <div class="admin-toolbar">
+            <h3>Chi tiết DH-002</h3>
+            <a href="#order-list">Thu gọn ↑</a>
+          </div>
+          <p>Trần Anh Tú · Thanh toán khi nhận hàng</p>
+          <ul>
+            <li>Áo thun Phố Đêm · Đen · S × 1 <span>219.000 đ</span></li>
+          </ul>
+          <p class="order-total">Tổng tiền <strong>219.000 đ</strong></p>
+        </section>
+      </section>
+    </div>
+  </main>
 
-    </main>
-
-    <!-- FOOTER -->
-    <footer class="site-footer">
-        <a class="site-brand" href="index.html">Blank &amp; Co.</a>
-
-        <ul class="footer-links">
-            <li>Liên hệ</li>
-            <li>Chính sách đổi trả</li>
-        </ul>
-    </footer>
-
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="site-brand" href="index.html">Blank &amp; Co.</a>
+      <!-- Gắn liên kết khi nhóm có thông tin liên hệ và chính sách đổi trả. -->
+      <ul class="footer-links">
+        <li>Liên hệ</li>
+        <li>Chính sách đổi trả</li>
+      </ul>
+    </div>
+  </footer>
 </body>
 </html>

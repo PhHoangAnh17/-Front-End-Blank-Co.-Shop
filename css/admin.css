@@ -1,1 +1,399 @@
 /* Kiểu riêng của trang Quản trị. */
+.admin-document {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.admin-document .header-inner {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.admin-back {
+  margin-left: auto;
+}
+
+.admin-user:not([hidden]) {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.admin-user span {
+  padding-right: 12px;
+  border-right: 1px solid var(--line);
+  font-weight: 600;
+}
+
+.admin-user button,
+.admin-actions button {
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--earth);
+  font: inherit;
+  cursor: pointer;
+}
+
+.admin-page {
+  flex: 1;
+  width: calc(100% - 36px);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(24px, 3vw, 36px) 0 48px;
+}
+
+.admin-page h1,
+.admin-page h2,
+.admin-page h3 {
+  margin: 0;
+  font: 400 clamp(24px, 2.3vw, 28px)/1.15 var(--serif);
+}
+
+.admin-page h1 {
+  margin-bottom: 18px;
+  font-size: clamp(36px, 4.5vw, 58px);
+  letter-spacing: -0.035em;
+}
+
+.admin-page a {
+  color: var(--earth);
+  text-decoration: none;
+}
+
+.admin-page a:hover,
+.admin-user button:hover,
+.site-header .admin-back:hover {
+  text-decoration: underline;
+}
+
+/* Hai lựa chọn vẫn nhận được focus khi dùng bàn phím. */
+.admin-radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+.admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.admin-tabs label {
+  padding: 12px 16px;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+
+.admin-tabs span {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+#show-products:checked ~ .admin-tabs label[for="show-products"],
+#show-orders:checked ~ .admin-tabs label[for="show-orders"] {
+  border-color: var(--earth);
+  color: var(--earth);
+  font-weight: 700;
+}
+
+#show-products:focus-visible ~ .admin-tabs label[for="show-products"],
+#show-orders:focus-visible ~ .admin-tabs label[for="show-orders"] {
+  outline: 2px solid var(--earth);
+}
+
+#admin-products {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 22px;
+}
+
+#show-products:checked ~ #admin-orders,
+#show-orders:checked ~ #admin-products,
+.admin-detail:not(:target) {
+  display: none;
+}
+
+.admin-card {
+  padding: clamp(16px, 2vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #FAF5EC;
+}
+
+.admin-toolbar,
+.admin-form-actions,
+.admin-detail li,
+.admin-detail .order-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.admin-toolbar,
+#admin-orders h2 {
+  margin-bottom: 14px;
+}
+
+.admin-page .admin-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--earth);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--earth);
+  font: 600 14px/1.5 var(--sans);
+  cursor: pointer;
+}
+
+.admin-page .primary {
+  background: var(--earth);
+  color: var(--paper);
+}
+
+.admin-page .admin-button:enabled:hover,
+.admin-page a.admin-button:hover {
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+}
+
+.admin-page button:disabled {
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+
+/* Bảng sản phẩm, tồn kho và đơn hàng. */
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 12px 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+.admin-table thead {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.admin-table th:first-child {
+  padding-left: 0;
+}
+
+.admin-table tbody th {
+  font-weight: 500;
+}
+
+.admin-actions,
+.admin-table td[data-label="Giá"],
+.order-total {
+  white-space: nowrap;
+}
+
+.admin-actions button + button {
+  margin-left: 10px;
+}
+
+.stock-table {
+  margin-top: 32px;
+  table-layout: fixed;
+}
+
+.stock-table caption {
+  margin-bottom: 8px;
+  text-align: left;
+  font: 400 22px/1.25 var(--serif);
+}
+
+.stock-table td,
+.stock-table thead th:not(:first-child) {
+  text-align: center;
+}
+
+.sold-out {
+  color: #8D3524;
+  font-weight: 600;
+}
+
+/* Biểu mẫu thêm và sửa sản phẩm. */
+#product-form {
+  display: grid;
+  gap: 14px;
+}
+
+.admin-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.admin-field label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.admin-field input,
+.admin-field select,
+.admin-field textarea {
+  display: block;
+  width: 100%;
+  min-height: 42px;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.admin-field textarea {
+  resize: vertical;
+}
+
+.admin-form-actions {
+  justify-content: start;
+}
+
+/* Liên kết đến mã đơn mở phần chi tiết ngay dưới bảng. */
+.order-total {
+  color: var(--earth);
+  font-weight: 700;
+}
+
+.admin-detail {
+  margin-top: 24px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+}
+
+.admin-detail p {
+  margin: 0;
+}
+
+.admin-detail ul {
+  margin: 10px 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-detail li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+@media (max-width: 1040px) {
+  #admin-products {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .admin-document .header-inner {
+    gap: 4px 16px;
+    padding: 10px 0;
+  }
+
+  .admin-user:not([hidden]) {
+    margin-left: auto;
+  }
+
+  .admin-tabs label {
+    padding: 12px 9px;
+  }
+
+  .admin-tabs span {
+    font-size: 12px;
+  }
+
+  .admin-list,
+  .admin-list tbody,
+  .admin-list tr,
+  .admin-list tbody th,
+  .admin-list td {
+    display: block;
+  }
+
+  .admin-list thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .admin-list tr {
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .admin-list tbody th,
+  .admin-list td {
+    padding: 4px 0;
+    border: none;
+  }
+
+  .admin-list tbody th {
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  .admin-list td[data-label] {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    text-align: right;
+  }
+
+  .admin-list td[data-label]::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  .admin-list a {
+    display: inline-block;
+    padding: 10px 0;
+  }
+
+  .stock-table {
+    margin-top: 8px;
+    font-size: 14px;
+    table-layout: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-tabs span {
+    width: 100%;
+    padding: 8px 0;
+  }
+}
