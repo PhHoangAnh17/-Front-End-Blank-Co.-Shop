@@ -49,8 +49,7 @@
   font-weight: 650;
 }
 
-#catalog-form :is(input, select, button),
-.catalog-pagination span {
+#catalog-form :is(input, select, button) {
   box-sizing: border-box;
   min-height: 44px;
   padding: 8px 12px;
@@ -121,6 +120,17 @@
   gap: 8px;
 }
 
+#catalog-price-error {
+  margin: 0;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+#catalog-max[aria-invalid="true"] {
+  border-color: var(--earth);
+  outline: 1px solid var(--earth);
+}
+
 .catalog-notice,
 #catalog-result-count {
   margin: 0 0 12px;
@@ -161,7 +171,6 @@
   width: 100%;
   height: auto;
   aspect-ratio: 1.6;
-  object-fit: cover;
   border-radius: 4px;
 }
 
@@ -195,7 +204,7 @@
   margin-top: 20px;
 }
 
-.catalog-pagination span {
+#catalog-form .catalog-pagination button[aria-current="page"] {
   display: grid;
   min-width: 44px;
   place-items: center;

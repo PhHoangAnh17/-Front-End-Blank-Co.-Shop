@@ -6,6 +6,8 @@
   <title>Blank &amp; Co. | Áo thun và hoodie</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/index.css">
+  <script type="module" src="js/storefront/home.js"></script>
+  <script type="module" src="js/shared/header.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -13,8 +15,8 @@
       <details class="mobile-menu">
         <summary aria-label="Menu danh mục"><span class="menu-icon" aria-hidden="true"></span></summary>
         <nav aria-label="Danh mục trên điện thoại">
-          <a href="catalog.html?category=tee">Áo thun</a>
-          <a href="catalog.html?category=hoodie">Hoodie</a>
+          <a href="catalog.html?category=tee" data-home-category>Áo thun</a>
+          <a href="catalog.html?category=hoodie" data-home-category>Hoodie</a>
         </nav>
       </details>
 
@@ -23,8 +25,8 @@
       <nav class="site-nav" aria-label="Điều hướng chính">
         <ul>
           <li><a href="index.html" aria-current="page">Trang chủ</a></li>
-          <li><a href="catalog.html?category=tee">Áo thun</a></li>
-          <li><a href="catalog.html?category=hoodie">Hoodie</a></li>
+          <li><a href="catalog.html?category=tee" data-home-category>Áo thun</a></li>
+          <li><a href="catalog.html?category=hoodie" data-home-category>Hoodie</a></li>
         </ul>
       </nav>
 
@@ -52,40 +54,15 @@
         <p>Trang phục cơ bản cho mỗi ngày</p>
         <a class="hero-link" href="catalog.html">Xem sản phẩm <span aria-hidden="true">→</span></a>
       </div>
-      <div class="home-hero-image" aria-hidden="true">
-        <img src="assets/images/home/tee-front.svg" alt="" width="624" height="320">
-        <img src="assets/images/home/hoodie-front.svg" alt="" width="624" height="320">
-      </div>
+      <img class="home-hero-image" src="assets/images/home/banner.webp"
+           alt="Áo thun đen in hình ngựa đỏ và hoodie trắng mang logo Blank &amp; Co."
+           width="1625" height="968">
     </section>
 
     <section class="featured-products" aria-labelledby="featured-title">
       <h2 id="featured-title">Sản phẩm nổi bật</h2>
-      <ul class="product-grid">
-        <li>
-          <a class="product-card" href="product.html?id=tee-01">
-            <img class="product-image" src="assets/images/home/tee-front.svg" alt=""
-                 width="624" height="320">
-            <h3>Áo thun Trắng Mây</h3>
-            <p class="product-price">159.000 ₫</p>
-          </a>
-        </li>
-        <li>
-          <a class="product-card" href="product.html?id=hoodie-01">
-            <img class="product-image" src="assets/images/home/hoodie-front.svg" alt=""
-                 width="624" height="320">
-            <h3>Hoodie Xám Mưa</h3>
-            <p class="product-price">349.000 ₫</p>
-          </a>
-        </li>
-        <li>
-          <a class="product-card" href="product.html?id=tee-02">
-            <img class="product-image" src="assets/images/home/striped-front.svg" alt=""
-                 width="624" height="320">
-            <h3>Áo thun Phố Đêm</h3>
-            <p class="product-price">219.000 ₫</p>
-          </a>
-        </li>
-      </ul>
+      <p id="featured-status" role="status">Đang tải sản phẩm nổi bật…</p>
+      <ul class="product-grid" id="featured-products"></ul>
     </section>
   </main>
 
