@@ -3,69 +3,109 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Blank &amp; Co | Xác nhận đơn hàng</title>
+  <title>Xác nhận đơn hàng | Blank &amp; Co.</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/confirmation.css">
+  <script type="module" src="js/shared/header.js"></script>
+  <script type="module" src="js/checkout/confirmation.js"></script>
 </head>
-<body>
+<body class="confirmation-document">
   <header class="site-header">
-    <a class="site-brand" href="index.html">Blank &amp; Co Shop</a>
-
-    <nav class="site-nav" aria-label="Điều hướng chính">
-      <ul>
-        <li><a href="index.html">Trang chủ</a></li>
-        <li><a href="catalog.html?category=tee">Áo thun</a></li>
-        <li><a href="catalog.html?category=hoodie">Hoodie</a></li>
-      </ul>
-    </nav>
-
-    <div class="header-actions">
-      <details class="account-menu">
-        <summary>Tài khoản</summary>
-        <ul>
-          <li><a href="account.html">Đăng nhập hoặc đăng ký</a></li>
-          <li><a href="orders.html">Lịch sử đơn hàng</a></li>
-        </ul>
+    <div class="header-inner">
+      <details class="mobile-menu">
+        <summary aria-label="Menu danh mục"><span class="menu-icon" aria-hidden="true"></span></summary>
+        <nav aria-label="Danh mục trên điện thoại">
+          <a href="catalog.html?category=tee">Áo thun</a>
+          <a href="catalog.html?category=hoodie">Hoodie</a>
+        </nav>
       </details>
-      <a class="cart-link" href="cart.html">Giỏ hàng (<span id="cart-count">0</span>)</a>
+
+      <a class="site-brand" href="index.html">Blank &amp; Co.</a>
+
+      <nav class="site-nav" aria-label="Điều hướng chính">
+        <ul>
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="catalog.html?category=tee">Áo thun</a></li>
+          <li><a href="catalog.html?category=hoodie">Hoodie</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <details class="account-menu">
+          <summary>Tài khoản</summary>
+          <ul>
+            <li><a href="account.html">Đăng nhập hoặc đăng ký</a></li>
+            <li><a href="orders.html">Lịch sử đơn hàng</a></li>
+          </ul>
+        </details>
+        <a class="cart-link" href="cart.html" aria-labelledby="cart-label cart-count">
+          <span class="cart-icon" aria-hidden="true"></span>
+          <span class="cart-label" id="cart-label">Giỏ hàng</span>
+          <span class="cart-count" id="cart-count">0</span>
+        </a>
+      </div>
     </div>
   </header>
 
-  <main id="main-content">
-    <section class="confirmation-page" aria-labelledby="done-title">
-      <h1 id="done-title">Đặt hàng thành công</h1>
-      <p>Mã đơn <strong>DH-001</strong></p>
+  <main class="confirmation-page" id="main-content">
+    <h1 id="confirmation-title">Xác nhận đơn hàng</h1>
+
+    <section class="confirmation-card" id="confirmation-empty" aria-labelledby="confirmation-empty-title">
+      <h2 id="confirmation-empty-title">Chưa có đơn hàng để hiển thị</h2>
+      <a class="confirmation-action" href="catalog.html">
+        Tiếp tục mua sắm <span aria-hidden="true">→</span>
+      </a>
+    </section>
+
+    <section class="confirmation-card" id="confirmation-details" aria-labelledby="done-title" hidden>
+      <h2 id="done-title">Đặt hàng thành công</h2>
+      <p class="confirmation-code">Mã đơn <strong id="confirmation-order-id"></strong></p>
 
       <table class="order-table">
-        <caption class="visually-hidden">Chi tiết đơn hàng DH-001</caption>
+        <caption class="confirmation-visually-hidden">Chi tiết sản phẩm trong đơn hàng</caption>
         <thead>
           <tr>
             <th scope="col">Sản phẩm</th>
-            <th scope="col">SL</th>
-            <th scope="col">Thành tiền</th>
+            <th scope="col" class="confirmation-quantity">SL</th>
+            <th scope="col" class="confirmation-amount">Thành tiền</th>
           </tr>
         </thead>
-        <tbody>
-          <tr><th scope="row">Áo thun Cơ Bản · Đen · M</th><td>1</td><td>199.000 ₫</td></tr>
-          <tr><th scope="row">Áo thun Cơ Bản · Đen · L</th><td>1</td><td>199.000 ₫</td></tr>
-        </tbody>
+        <tbody id="confirmation-items"></tbody>
       </table>
 
-      <p>Tổng tiền <strong>398.000 ₫</strong></p>
+      <dl class="confirmation-totals">
+        <div>
+          <dt>Phí giao hàng</dt>
+          <dd id="confirmation-shipping"></dd>
+        </div>
+        <div>
+          <dt>Thanh toán</dt>
+          <dd id="confirmation-payment"></dd>
+        </div>
+        <div class="confirmation-grand-total">
+          <dt>Tổng tiền</dt>
+          <dd id="confirmation-total"></dd>
+        </div>
+      </dl>
 
-      <p>
-        <a class="button-link" href="orders.html">Xem lịch sử đơn hàng <span aria-hidden="true">→</span></a>
-        <a href="index.html">Về Trang chủ</a>
-      </p>
+      <div class="confirmation-actions">
+        <a class="confirmation-action" href="orders.html">
+          Xem lịch sử đơn hàng <span aria-hidden="true">→</span>
+        </a>
+        <a class="confirmation-home" href="index.html">Về Trang chủ</a>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <a class="site-brand" href="index.html">Blank &amp; Co Shop</a>
-    <!-- Gắn liên kết khi nhóm có thông tin liên hệ và chính sách đổi trả. -->
-    <ul class="footer-links">
-      <li>Liên hệ</li>
-      <li>Chính sách đổi trả</li>
-    </ul>
+    <div class="footer-inner">
+      <a class="site-brand" href="index.html">Blank &amp; Co.</a>
+      <!-- Gắn liên kết khi nhóm có thông tin liên hệ và chính sách đổi trả. -->
+      <ul class="footer-links">
+        <li>Liên hệ</li>
+        <li>Chính sách đổi trả</li>
+      </ul>
+    </div>
   </footer>
 </body>
 </html>

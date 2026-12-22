@@ -3,93 +3,116 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Blank &amp; Co | Thanh toán</title>
+  <title>Thanh toán | Blank &amp; Co.</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/checkout.css">
+  <script type="module" src="js/shared/header.js"></script>
+  <script type="module" src="js/checkout/checkout.js"></script>
 </head>
-<body>
+<body class="checkout-document">
   <header class="site-header">
-    <a class="site-brand" href="index.html">Blank &amp; Co Shop</a>
-
-    <nav class="site-nav" aria-label="Điều hướng chính">
-      <ul>
-        <li><a href="index.html">Trang chủ</a></li>
-        <li><a href="catalog.html?category=tee">Áo thun</a></li>
-        <li><a href="catalog.html?category=hoodie">Hoodie</a></li>
-      </ul>
-    </nav>
-
-    <div class="header-actions">
-      <details class="account-menu">
-        <summary>Tài khoản</summary>
-        <ul>
-          <li><a href="account.html">Đăng nhập hoặc đăng ký</a></li>
-          <li><a href="orders.html">Lịch sử đơn hàng</a></li>
-        </ul>
+    <div class="header-inner">
+      <details class="mobile-menu">
+        <summary aria-label="Menu danh mục"><span class="menu-icon" aria-hidden="true"></span></summary>
+        <nav aria-label="Danh mục trên điện thoại">
+          <a href="catalog.html?category=tee">Áo thun</a>
+          <a href="catalog.html?category=hoodie">Hoodie</a>
+        </nav>
       </details>
-      <a class="cart-link" href="cart.html">Giỏ hàng (<span id="cart-count">2</span>)</a>
+
+      <a class="site-brand" href="index.html">Blank &amp; Co.</a>
+
+      <nav class="site-nav" aria-label="Điều hướng chính">
+        <ul>
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="catalog.html?category=tee">Áo thun</a></li>
+          <li><a href="catalog.html?category=hoodie">Hoodie</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <details class="account-menu">
+          <summary>Tài khoản</summary>
+          <ul>
+            <li><a href="account.html">Đăng nhập hoặc đăng ký</a></li>
+            <li><a href="orders.html">Lịch sử đơn hàng</a></li>
+          </ul>
+        </details>
+        <a class="cart-link" href="cart.html" aria-labelledby="cart-label cart-count">
+          <span class="cart-icon" aria-hidden="true"></span>
+          <span class="cart-label" id="cart-label">Giỏ hàng</span>
+          <span class="cart-count" id="cart-count">0</span>
+        </a>
+      </div>
     </div>
   </header>
 
-  <main id="main-content">
-    <section class="checkout-page" aria-labelledby="checkout-title">
-      <h1 class="visually-hidden" id="checkout-title">Thanh toán</h1>
+  <main class="checkout-page" id="main-content">
+    <h1 id="checkout-title">Thanh toán</h1>
 
-      <form id="checkout-form">
-        <div class="checkout-layout">
-          <div class="checkout-fields">
-            <h2>Thông tin giao hàng</h2>
+    <form id="checkout-form" class="checkout-layout" method="post" novalidate>
+      <div class="checkout-fields">
+        <fieldset class="checkout-card checkout-shipping">
+          <legend>Thông tin giao hàng</legend>
+
           <div class="form-field">
             <label for="ship-name">Họ tên</label>
-            <input id="ship-name" name="ship-name" type="text" autocomplete="name" value="Nguyễn Minh An">
+            <input id="ship-name" name="ship-name" type="text" autocomplete="name"
+                   placeholder="Nguyễn Minh An" required aria-describedby="ship-name-error">
+            <p id="ship-name-error" class="form-feedback form-error" hidden></p>
           </div>
+
           <div class="form-field">
             <label for="ship-phone">Số điện thoại</label>
-            <input id="ship-phone" name="ship-phone" type="tel" autocomplete="tel" value="0912" aria-describedby="ship-phone-error" aria-invalid="true">
-            <p class="field-error" id="ship-phone-error" role="alert">Nhập số điện thoại hợp lệ.</p>
+            <input id="ship-phone" name="ship-phone" type="tel" autocomplete="tel"
+                   placeholder="0912 345 678" required aria-describedby="ship-phone-error">
+            <p id="ship-phone-error" class="form-feedback form-error" hidden></p>
           </div>
+
           <div class="form-field">
-            <label for="ship-address">Địa chỉ</label>
-            <input id="ship-address" name="ship-address" type="text" autocomplete="street-address" value="12 Đường A, Phường B, TP. HCM">
+            <label for="ship-address">Địa chỉ nhận hàng</label>
+            <input id="ship-address" name="ship-address" type="text" autocomplete="street-address"
+                   placeholder="12 Đường A, Phường B, TP. HCM" required aria-describedby="ship-address-error">
+            <p id="ship-address-error" class="form-feedback form-error" hidden></p>
           </div>
+        </fieldset>
 
-            <fieldset>
-              <legend>Phương thức thanh toán mô phỏng</legend>
-              <div class="form-field">
-                <input id="pay-cod" type="radio" name="payment" value="cod" checked>
-                <label for="pay-cod">Thanh toán khi nhận hàng</label>
-              </div>
-              <div class="form-field">
-                <input id="pay-transfer" type="radio" name="payment" value="transfer">
-                <label for="pay-transfer">Chuyển khoản mô phỏng</label>
-              </div>
-            </fieldset>
+        <fieldset class="checkout-card">
+          <legend>Phương thức thanh toán</legend>
+          <div class="checkout-payment">
+            <input id="pay-cod" type="radio" name="payment" value="cod" checked>
+            <label for="pay-cod">Thanh toán khi nhận hàng (COD)</label>
           </div>
+        </fieldset>
+      </div>
 
-          <aside class="order-summary" aria-labelledby="checkout-summary-title">
-            <h2 id="checkout-summary-title">Tóm tắt đơn</h2>
-            <ul>
-              <li>Áo thun Cơ Bản · Đen · M × 1 <span>199.000 ₫</span></li>
-              <li>Áo thun Cơ Bản · Đen · L × 1 <span>199.000 ₫</span></li>
-            </ul>
-            <dl>
-              <dt>Tạm tính</dt><dd>398.000 ₫</dd>
-              <dt>Phí giao hàng</dt><dd>0 ₫</dd>
-              <dt>Tổng tiền</dt><dd><strong>398.000 ₫</strong></dd>
-            </dl>
-            <a class="button-link" href="confirmation.html?id=DH-001">Đặt hàng <span aria-hidden="true">→</span></a>
-          </aside>
-        </div>
-      </form>
-    </section>
+      <section class="checkout-card order-summary" aria-labelledby="checkout-summary-title">
+        <h2 id="checkout-summary-title">Tóm tắt đơn</h2>
+        <p class="checkout-empty" id="checkout-status" role="status">Chưa có sản phẩm để thanh toán.</p>
+        <ul class="checkout-items" id="checkout-items"></ul>
+        <dl class="checkout-totals" id="checkout-totals" hidden>
+          <div><dt>Tạm tính</dt><dd id="checkout-subtotal"></dd></div>
+          <div><dt>Phí giao hàng</dt><dd>0 ₫</dd></div>
+          <div class="checkout-total"><dt>Tổng tiền</dt><dd id="checkout-total"></dd></div>
+        </dl>
+        <button class="checkout-submit" type="submit" disabled>
+          Đặt hàng <span aria-hidden="true">→</span>
+        </button>
+      </section>
+    </form>
+
+    <a class="checkout-back" href="cart.html"><span aria-hidden="true">←</span> Quay lại giỏ hàng</a>
   </main>
 
   <footer class="site-footer">
-    <a class="site-brand" href="index.html">Blank &amp; Co Shop</a>
-    <!-- Gắn liên kết khi nhóm có thông tin liên hệ và chính sách đổi trả. -->
-    <ul class="footer-links">
-      <li>Liên hệ</li>
-      <li>Chính sách đổi trả</li>
-    </ul>
+    <div class="footer-inner">
+      <a class="site-brand" href="index.html">Blank &amp; Co.</a>
+      <!-- Gắn liên kết khi nhóm có thông tin liên hệ và chính sách đổi trả. -->
+      <ul class="footer-links">
+        <li>Liên hệ</li>
+        <li>Chính sách đổi trả</li>
+      </ul>
+    </div>
   </footer>
 </body>
 </html>
