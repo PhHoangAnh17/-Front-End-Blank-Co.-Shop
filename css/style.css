@@ -307,3 +307,49 @@ body {
     padding: 18px 0;
   }
 }
+
+/* Phản hồi của biểu mẫu và thao tác tài khoản dùng chung. */
+.form-feedback {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.form-feedback:empty {
+  display: none;
+}
+
+.form-feedback.form-error {
+  color: #8D3524;
+}
+
+.account-menu button,
+.mobile-menu nav button {
+  display: block;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mobile-menu nav button {
+  padding: 10px 0;
+}
+
+.account-menu button:hover,
+.mobile-menu nav button:hover {
+  text-decoration: underline;
+}
+
+/* Ảnh thật hiển thị trọn áo trong khung. Hình minh họa có nền cùng màu. */
+.product-image {
+  object-fit: contain;
+  background: var(--surface);
+}
+
+.product-image.is-illustration {
+  object-fit: cover;
+}

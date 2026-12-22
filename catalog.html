@@ -6,6 +6,8 @@
   <title>Danh mục sản phẩm | Blank &amp; Co.</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/catalog.css">
+  <script type="module" src="js/storefront/catalog.js"></script>
+  <script type="module" src="js/shared/header.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -58,7 +60,7 @@
         </div>
         <div>
           <label for="catalog-sort">Sắp xếp</label>
-          <select id="catalog-sort" name="sort">
+          <select id="catalog-sort" name="sort" disabled>
             <option value="">Mặc định</option>
             <option value="price-asc">Giá thấp đến cao</option>
             <option value="price-desc">Giá cao đến thấp</option>
@@ -75,8 +77,6 @@
               <label for="catalog-category">Danh mục</label>
               <select id="catalog-category" name="category">
                 <option value="">Tất cả</option>
-                <option value="tee">Áo thun</option>
-                <option value="hoodie">Hoodie</option>
               </select>
             </div>
             <fieldset class="catalog-price-range">
@@ -91,9 +91,10 @@
                   <input id="catalog-max" name="max" type="number" min="0">
                 </div>
               </div>
+              <p id="catalog-price-error" class="form-feedback form-error" role="alert" hidden></p>
             </fieldset>
-            <button class="catalog-primary" type="submit" disabled>Áp dụng</button>
-            <button type="reset">Xóa bộ lọc</button>
+            <button id="catalog-apply" class="catalog-primary" type="submit" disabled>Áp dụng</button>
+            <button id="catalog-clear" type="button" disabled>Xóa bộ lọc</button>
           </div>
         </details>
 
@@ -103,40 +104,9 @@
             <button id="catalog-retry" type="button" hidden>Thử lại</button>
           </div>
 
-          <p id="catalog-result-count">3 sản phẩm mẫu</p>
-          <!-- Thay các thẻ mẫu bằng dữ liệu JSON khi nối JavaScript. -->
-          <ul class="product-grid" id="catalog-products">
-            <li>
-              <a class="product-card" href="product.html?id=tee-01">
-                <img class="product-image" src="assets/images/home/tee-front.svg" alt="" width="624" height="320">
-                <h2>Áo thun Trắng Mây</h2>
-                <p class="product-price">159.000 ₫</p>
-                <p class="catalog-stock">Còn 38 áo</p>
-              </a>
-            </li>
-            <li>
-              <a class="product-card" href="product.html?id=tee-02">
-                <img class="product-image" src="assets/images/home/striped-front.svg" alt="" width="624" height="320">
-                <h2>Áo thun Phố Đêm</h2>
-                <p class="product-price">219.000 ₫</p>
-                <p class="catalog-stock">Còn 29 áo</p>
-              </a>
-            </li>
-            <li>
-              <a class="product-card" href="product.html?id=hoodie-01">
-                <img class="product-image" src="assets/images/home/hoodie-front.svg" alt="" width="624" height="320">
-                <h2>Hoodie Xám Mưa</h2>
-                <p class="product-price">349.000 ₫</p>
-                <p class="catalog-stock">Còn 36 áo</p>
-              </a>
-            </li>
-          </ul>
-
-          <nav class="catalog-pagination" id="catalog-pagination" aria-label="Phân trang">
-            <button type="button" disabled>‹ Trước</button>
-            <span aria-current="page" aria-label="Trang 1">1</span>
-            <button type="button" disabled>Sau ›</button>
-          </nav>
+          <p id="catalog-result-count" tabindex="-1" aria-live="polite"></p>
+          <ul class="product-grid" id="catalog-products"></ul>
+          <nav class="catalog-pagination" id="catalog-pagination" aria-label="Phân trang"></nav>
         </section>
       </div>
     </form>
